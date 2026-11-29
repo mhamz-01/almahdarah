@@ -349,66 +349,161 @@ function paragraph(text: string): string {
   return `<p style="margin:0 0 12px;font-size:14px;line-height:1.6;color:${C.text};">${text}</p>`;
 }
 
-export interface CatchUpEmail {
-  firstName: string;
+/** One missed class whose recording is ready to watch. */
+export interface CatchUpLesson {
   subject: string;
   classDate: string;
   lessonTitle: string;
   deadline: string;
-  streak: number;
   href: string;
 }
 
+/** Every catch-up a student should hear about, sent as one email. `lessons` is never empty. */
+export interface CatchUpEmail {
+  firstName: string;
+  streak: number;
+  lessons: CatchUpLesson[];
+}
+
+function byClassDate(lessons: CatchUpLesson[]): CatchUpLesson[] {
+  return [...lessons].sort((a, b) => a.classDate.localeCompare(b.classDate));
+}
+
+function catchUpList(lessons: CatchUpLesson[]): string {
+  const rows = lessons
+    .map(
+      (l) => `<tr><td style="padding:9px 0;border-bottom:1px solid ${C.border};font-size:14px;color:${C.ink};">
+<strong>${esc(l.subject)}</strong><span style="color:${C.muted};"> · ${esc(longDate(l.classDate))}</span>
+<div style="margin-top:2px;font-size:13px;color:${C.text};">${esc(l.lessonTitle)}</div>
+<div style="margin-top:2px;font-size:12px;color:${C.muted};">Watch by ${esc(longDate(l.deadline))} · <a href="${esc(l.href)}" style="color:${C.primary};font-weight:700;">Watch</a></div>
+</td></tr>`,
+    )
+    .join("");
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 12px;">${rows}</table>`;
+}
+
+function catchUpListText(lessons: CatchUpLesson[]): string[] {
+  return lessons.map((l) => `  - ${l.subject} (${longDate(l.classDate)}): ${l.lessonTitle}. Watch by ${longDate(l.deadline)}: ${l.href}`);
+}
+
 export function renderCatchUpReady(e: CatchUpEmail, siteUrl: string): RenderedEmail {
-  const keep = e.streak > 0 ? `and your ${e.streak} week streak stays safe` : "and it counts as attended";
+  const lessons = byClassDate(e.lessons);
+  const manage = `Manage these emails: ${siteUrl}/student/reminders`;
+
+  if (lessons.length === 1) {
+    const l = lessons[0];
+    const keep = e.streak > 0 ? `and your ${e.streak} week streak stays safe` : "and it counts as attended";
+    const body =
+      paragraph(`You missed <strong>${esc(l.subject)}</strong> on ${esc(longDate(l.classDate))}. The recording is ready: <strong>${esc(l.lessonTitle)}</strong>.`) +
+      paragraph(`Watch the whole lesson by <strong>${esc(longDate(l.deadline))}</strong> ${keep}.`);
+    return {
+      subject: `Catch up on ${l.subject} to keep your streak`,
+      html: shell({
+        preheader: `Watch the recording by ${longDate(l.deadline)}`,
+        title: `Assalamu alaikum, ${e.firstName}`,
+        subtitle: "The class you missed is ready to watch",
+        body,
+        siteUrl,
+        cta: { label: "Watch the recording", href: l.href },
+      }),
+      text: [
+        `Assalamu alaikum, ${e.firstName}`,
+        ``,
+        `You missed ${l.subject} on ${longDate(l.classDate)}. The recording is ready: ${l.lessonTitle}.`,
+        `Watch the whole lesson by ${longDate(l.deadline)} ${keep}.`,
+        ``,
+        `Watch it: ${l.href}`,
+        manage,
+      ].join("\n"),
+    };
+  }
+
+  const n = lessons.length;
+  const keep = e.streak > 0 ? `and your ${e.streak} week streak stays safe` : "and each one counts as attended";
   const body =
-    paragraph(`You missed <strong>${esc(e.subject)}</strong> on ${esc(longDate(e.classDate))}. The recording is ready: <strong>${esc(e.lessonTitle)}</strong>.`) +
-    paragraph(`Watch the whole lesson by <strong>${esc(longDate(e.deadline))}</strong> ${keep}.`);
+    paragraph(`You missed <strong>${n} classes</strong>. Their recordings are ready to watch:`) +
+    catchUpList(lessons) +
+    paragraph(`Watch each whole lesson by its date ${keep}.`);
   return {
-    subject: `Catch up on ${e.subject} to keep your streak`,
+    subject: `Catch up on ${n} missed classes to keep your streak`,
     html: shell({
-      preheader: `Watch the recording by ${longDate(e.deadline)}`,
+      preheader: `${n} recordings are ready. Watch each by its date.`,
       title: `Assalamu alaikum, ${e.firstName}`,
-      subtitle: "The class you missed is ready to watch",
+      subtitle: "The classes you missed are ready to watch",
       body,
       siteUrl,
-      cta: { label: "Watch the recording", href: e.href },
+      cta: { label: "Watch the first recording", href: lessons[0].href },
     }),
     text: [
       `Assalamu alaikum, ${e.firstName}`,
       ``,
-      `You missed ${e.subject} on ${longDate(e.classDate)}. The recording is ready: ${e.lessonTitle}.`,
-      `Watch the whole lesson by ${longDate(e.deadline)} ${keep}.`,
+      `You missed ${n} classes. Their recordings are ready to watch:`,
+      ...catchUpListText(lessons),
       ``,
-      `Watch it: ${e.href}`,
-      `Manage these emails: ${siteUrl}/student/reminders`,
+      `Watch each whole lesson by its date ${keep}.`,
+      ``,
+      manage,
     ].join("\n"),
   };
 }
 
 export function renderCatchUpReminder(e: CatchUpEmail & { daysLeft: number }, siteUrl: string): RenderedEmail {
+  const lessons = byClassDate(e.lessons);
   const left = e.daysLeft === 1 ? "1 day" : `${e.daysLeft} days`;
+  const streak = e.streak > 0 ? ` to keep your ${e.streak} week streak` : "";
+  const manage = `Manage these emails: ${siteUrl}/student/reminders`;
+
+  if (lessons.length === 1) {
+    const l = lessons[0];
+    const body =
+      paragraph(`You have <strong>${left}</strong> left to watch the recording of <strong>${esc(l.subject)}</strong> (${esc(longDate(l.classDate))}).`) +
+      paragraph(`Finish <strong>${esc(l.lessonTitle)}</strong> by ${esc(longDate(l.deadline))}${streak}.`);
+    return {
+      subject: `${left} left to catch up on ${l.subject}`,
+      html: shell({
+        preheader: `Finish the recording by ${longDate(l.deadline)}`,
+        title: `${left} left to save your streak`,
+        subtitle: `Assalamu alaikum, ${e.firstName}`,
+        body,
+        siteUrl,
+        cta: { label: "Continue watching", href: l.href },
+      }),
+      text: [
+        `Assalamu alaikum, ${e.firstName}`,
+        ``,
+        `You have ${left} left to watch the recording of ${l.subject} (${longDate(l.classDate)}).`,
+        `Finish ${l.lessonTitle} by ${longDate(l.deadline)}.`,
+        ``,
+        `Continue watching: ${l.href}`,
+        manage,
+      ].join("\n"),
+    };
+  }
+
+  const n = lessons.length;
   const body =
-    paragraph(`You have <strong>${left}</strong> left to watch the recording of <strong>${esc(e.subject)}</strong> (${esc(longDate(e.classDate))}).`) +
-    paragraph(`Finish <strong>${esc(e.lessonTitle)}</strong> by ${esc(longDate(e.deadline))}${e.streak > 0 ? ` to keep your ${e.streak} week streak` : ""}.`);
+    paragraph(`You have <strong>${left}</strong> left to watch <strong>${n} recordings</strong> of classes you missed:`) +
+    catchUpList(lessons) +
+    paragraph(`Finish them all${streak}.`);
   return {
-    subject: `${left} left to catch up on ${e.subject}`,
+    subject: `${left} left to catch up on ${n} classes`,
     html: shell({
-      preheader: `Finish the recording by ${longDate(e.deadline)}`,
+      preheader: `Finish ${n} recordings to save your streak`,
       title: `${left} left to save your streak`,
       subtitle: `Assalamu alaikum, ${e.firstName}`,
       body,
       siteUrl,
-      cta: { label: "Continue watching", href: e.href },
+      cta: { label: "Continue watching", href: lessons[0].href },
     }),
     text: [
       `Assalamu alaikum, ${e.firstName}`,
       ``,
-      `You have ${left} left to watch the recording of ${e.subject} (${longDate(e.classDate)}).`,
-      `Finish ${e.lessonTitle} by ${longDate(e.deadline)}.`,
+      `You have ${left} left to watch ${n} recordings of classes you missed:`,
+      ...catchUpListText(lessons),
       ``,
-      `Continue watching: ${e.href}`,
-      `Manage these emails: ${siteUrl}/student/reminders`,
+      `Finish them all${streak}.`,
+      ``,
+      manage,
     ].join("\n"),
   };
 }

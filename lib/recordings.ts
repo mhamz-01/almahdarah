@@ -11,7 +11,7 @@
 
 import { computeStatsForStudents, loadClassCalendar } from "@/lib/class-calendar";
 import { emailConfigured, sendMany, siteUrl, type OutgoingEmail } from "@/lib/email/send";
-import { renderCatchUpReady, renderCatchUpReminder, type CatchUpEmail } from "@/lib/email/templates";
+import { renderCatchUpReady, renderCatchUpReminder, type CatchUpEmail, type CatchUpLesson } from "@/lib/email/templates";
 import { LINK_LOOKBACK_DAYS, resolveRecordingLinks, type LinkPlanInput, type PlannedLink } from "@/lib/recordings-match";
 import { addDaysIso, toIsoDate } from "@/lib/students";
 import { createSupabaseAdminClient } from "@/lib/supabase-admin";
@@ -97,7 +97,17 @@ function catchUpHref(item: StudentWithStats["catchUps"][number]): string {
   return item.lesson ? `${siteUrl()}/student/courses/${item.lesson.courseId}?lesson=${item.lesson.position}` : `${siteUrl()}/student`;
 }
 
-/** "Recording ready" for the students whose open catch-up is one of `classDates`. */
+type CatchUpItem = StudentWithStats["catchUps"][number];
+
+function toCatchUpLesson(item: CatchUpItem & { lesson: NonNullable<CatchUpItem["lesson"]> }): CatchUpLesson {
+  return { subject: item.subject, classDate: item.date, lessonTitle: item.lesson.title, deadline: item.deadline, href: catchUpHref(item) };
+}
+
+function hasLesson(item: CatchUpItem): item is CatchUpItem & { lesson: NonNullable<CatchUpItem["lesson"]> } {
+  return item.state === "ready" && !!item.lesson;
+}
+
+/** "Recording ready" for the students whose open catch-up is one of `classDates`: one email per student listing them all. */
 async function emailCatchUpReady(supabase: Admin, classDates: string[], now: Date): Promise<{ sent: number; errors: string[] }> {
   if (!classDates.length || !emailConfigured()) return { sent: 0, errors: [] };
   const students = await loadEmailStudents(supabase);
@@ -107,19 +117,10 @@ async function emailCatchUpReady(supabase: Admin, classDates: string[], now: Dat
   for (const s of students) {
     const st = stats.get(s.id);
     if (!st) continue;
-    for (const item of st.catchUps) {
-      if (item.state !== "ready" || !item.lesson || !classDates.includes(item.date)) continue;
-      const data: CatchUpEmail = {
-        firstName: firstName(s.name),
-        subject: item.subject,
-        classDate: item.date,
-        lessonTitle: item.lesson.title,
-        deadline: item.deadline,
-        streak: st.streak,
-        href: catchUpHref(item),
-      };
-      messages.push({ to: s.email!.trim(), ...renderCatchUpReady(data, siteUrl()) });
-    }
+    const lessons = st.catchUps.filter((item) => classDates.includes(item.date)).filter(hasLesson).map(toCatchUpLesson);
+    if (!lessons.length) continue;
+    const data: CatchUpEmail = { firstName: firstName(s.name), streak: st.streak, lessons };
+    messages.push({ to: s.email!.trim(), ...renderCatchUpReady(data, siteUrl()) });
   }
   if (!messages.length) return { sent: 0, errors: [] };
   const results = await sendMany(messages);
@@ -146,8 +147,10 @@ export async function runCatchUpReminders(now = new Date()): Promise<{ sent: num
   const queue: { id: number; message: OutgoingEmail }[] = [];
   for (const s of students) {
     const st = stats.get(s.id);
-    const item = st?.catchUps.find((c) => c.state === "ready" && c.lesson && c.deadline === addDaysIso(todayIso, 2));
-    if (!st || !item?.lesson) continue;
+    if (!st) continue;
+    const dueIn2 = addDaysIso(todayIso, 2);
+    const lessons = st.catchUps.filter(hasLesson).filter((c) => c.deadline === dueIn2).map(toCatchUpLesson);
+    if (!lessons.length) continue;
     if (sentToday.has(s.id)) {
       out.skipped++;
       continue;
@@ -156,19 +159,7 @@ export async function runCatchUpReminders(now = new Date()): Promise<{ sent: num
       id: s.id,
       message: {
         to: s.email!.trim(),
-        ...renderCatchUpReminder(
-          {
-            firstName: firstName(s.name),
-            subject: item.subject,
-            classDate: item.date,
-            lessonTitle: item.lesson.title,
-            deadline: item.deadline,
-            streak: st.streak,
-            href: catchUpHref(item),
-            daysLeft: 2,
-          },
-          siteUrl(),
-        ),
+        ...renderCatchUpReminder({ firstName: firstName(s.name), streak: st.streak, lessons, daysLeft: 2 }, siteUrl()),
       },
     });
   }
