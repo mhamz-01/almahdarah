@@ -9,7 +9,9 @@ export interface CancelTarget {
   subject: string;
   startTime: string | null;
   isToday: boolean;
-  /** This week's streak target before cancelling (classes that count). */
+  /** The date has already passed (the cancellation is being recorded late). */
+  isPast?: boolean;
+  /** That week's streak target before cancelling (classes that count). */
   weekTarget: number;
 }
 
@@ -62,7 +64,7 @@ function CancelForm({
       const res = await fetch("/api/admin/schedule/cancellations", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ date: target.date, reason, note, notify }),
+        body: JSON.stringify({ date: target.date, reason, note, notify: notify && !target.isPast }),
       });
       const json = (await res.json()) as { ok: boolean; cancellation?: ClassCancellationRow; error?: string };
       if (!res.ok || !json.ok || !json.cancellation) throw new Error(json.error ?? "Request failed");
@@ -87,7 +89,11 @@ function CancelForm({
         <DialogTitle>
           Cancel {target.isToday ? "today’s" : "this"} {target.subject}?
         </DialogTitle>
-        <DialogDescription>Only this date is cancelled. The class runs as normal the following week.</DialogDescription>
+        <DialogDescription>
+          {target.isPast
+            ? "Use this if the class did not run. Only this date is cancelled."
+            : "Only this date is cancelled. The class runs as normal the following week."}
+        </DialogDescription>
       </div>
 
       <fieldset className="m-0 border-0 p-0">
@@ -121,17 +127,20 @@ function CancelForm({
         />
       </label>
 
-      <label className="flex min-h-10 items-center gap-2.5 text-[13px] font-semibold text-ink">
-        <input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} className="h-[18px] w-[18px] accent-primary" />
-        Email students about it
-      </label>
+      {!target.isPast && (
+        <label className="flex min-h-10 items-center gap-2.5 text-[13px] font-semibold text-ink">
+          <input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} className="h-[18px] w-[18px] accent-primary" />
+          Email students about it
+        </label>
+      )}
 
       <div className="flex items-start gap-2.5 rounded-xl bg-navy px-3.5 py-3 text-white">
         <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0">
           <path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z" />
         </svg>
         <span className="text-[12.5px] leading-[1.5]">
-          Streaks are protected. This week’s target goes from <strong>{target.weekTarget}</strong> to <strong>{after}</strong>{" "}
+          {target.isPast ? "Streaks are recalculated. That week’s" : "Streaks are protected. This week’s"} target goes from{" "}
+          <strong>{target.weekTarget}</strong> to <strong>{after}</strong>{" "}
           {after === 1 ? "class" : "classes"} for every student.
         </span>
       </div>

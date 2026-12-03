@@ -9,7 +9,8 @@ import { createSupabaseAdminClient } from "@/lib/supabase-admin";
 import type { ClassCancellationRow, ClassScheduleRow, StudentRow } from "@/lib/types";
 
 // How far back / ahead a date can be cancelled from the admin schedule.
-const PAST_DAYS = 35;
+// Covers every past week the admin schedule shows (5 weeks plus the current one).
+const PAST_DAYS = 42;
 const FUTURE_DAYS = 120;
 
 async function authorized() {
@@ -41,6 +42,10 @@ export async function POST(request: Request) {
     .select("*")
     .single();
   if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 500 });
+
+  // A class that did not run has no recording: release any automatic link so
+  // that video can be matched to the class it belongs to.
+  await supabase.from("class_recordings").delete().eq("class_date", class_date).eq("source", "auto");
 
   let emailed = 0;
   if (notify && emailConfigured() && class_date >= today) {

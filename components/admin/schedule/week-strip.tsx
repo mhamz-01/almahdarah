@@ -263,6 +263,23 @@ export function WeekStrip({ initialDays, mondays, currentMonday, todayIso, lesso
                       </label>
                     )}
                   </div>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() =>
+                      setCancelTarget({
+                        date: d.date,
+                        subject: d.subject ?? "class",
+                        startTime: d.startTime,
+                        isToday: false,
+                        isPast: true,
+                        weekTarget: target,
+                      })
+                    }
+                    className="h-10 rounded-[10px] border-[1.5px] border-red-600/35 bg-red-600/[0.06] text-[13px] font-bold text-red-600 transition-colors hover:border-red-600/60 disabled:opacity-60"
+                  >
+                    Mark as cancelled
+                  </button>
                 </>
               )}
 
