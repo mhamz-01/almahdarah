@@ -1,4 +1,5 @@
-import { Geist, Geist_Mono, Newsreader, Reem_Kufi } from "next/font/google";
+import { Geist, Geist_Mono, Reem_Kufi } from "next/font/google";
+import localFont from "next/font/local";
 
 // Fonts for the v2 design system (public home page). Loaded here, not in the root layout,
 // so the admin and student portals don't pay for them.
@@ -16,12 +17,15 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const newsreader = Newsreader({
+// Self-hosted (latin, italic, variable weight): fetching it from Google at build time
+// failed a production deployment.
+const newsreader = localFont({
+  src: "./fonts/newsreader-italic-latin.woff2",
   variable: "--font-newsreader",
-  subsets: ["latin"],
-  style: ["italic"],
-  weight: ["400", "500"],
+  style: "italic",
+  weight: "400 500",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
 const reemKufi = Reem_Kufi({
