@@ -57,5 +57,6 @@ export default async function FacultyPage({ params }: FacultyPageProps) {
         </LazySection>
       </>
     </V2Page>
+  
   );
 }
