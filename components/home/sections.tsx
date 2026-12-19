@@ -61,10 +61,10 @@ export function FreeSection() {
           </div>
           <Reveal delay={200}>
             <p className={lede}>
-              Every course follows a classical text from its first page, with
-              live weekly classes and full recorded series. Find the step that
-              fits where you are, and walk it alongside others who are doing
-              the same.
+              Each course follows a classical text from its
+              first page. Pick the step that fits where you are, tap{" "}
+              <b className="font-semibold text-ink">Enroll now</b> and leave your
+              details — it takes about a minute.
             </p>
           </Reveal>
         </div>

@@ -6,7 +6,7 @@ export function getCourseCopy(type: CourseDetail["type"]) {
   return {
     isPaid,
     badgeLabel: isPaid ? "Mentored · Live 1:1" : "Free · Open community class",
-    heroCtaLabel: isPaid ? "Book a free demo" : "Join for free",
+    heroCtaLabel: isPaid ? "Book a free demo" : "Enroll now",
     heroCtaSecondary: "See curriculum",
     priceLine: isPaid
       ? "Free demo class — tuition arranged directly with your teacher afterward."
@@ -15,7 +15,7 @@ export function getCourseCopy(type: CourseDetail["type"]) {
     certLine: "Certificate on completion",
     trustLine: isPaid ? "Taught, never transactional" : "No sign-up friction",
     coursesAnchor: isPaid ? "/#programmes" : "/#free",
-    stickyLabel: isPaid ? "Book free demo" : "Join free",
+    stickyLabel: isPaid ? "Book free demo" : "Enroll now",
   };
 }
 

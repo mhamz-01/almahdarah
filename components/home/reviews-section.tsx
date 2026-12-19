@@ -62,7 +62,7 @@ export async function ReviewsSection() {
               </span>
               <span>
                 <b className="font-semibold text-ink">{average.toFixed(1)}</b>{" "}
-                from {good.length} students &amp; parents
+                from {good.length}{" "}students &amp; parents
               </span>
             </div>
           </Reveal>

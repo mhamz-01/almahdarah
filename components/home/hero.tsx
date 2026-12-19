@@ -44,7 +44,7 @@ async function HeroRating() {
       <Stars />
       <p className="text-[14px] text-text sm:text-[14.5px]">
         <b className="font-semibold text-ink">{avg.toFixed(1)}</b> from{" "}
-        {rated.length} students &amp; parents
+        {rated.length}{" "}students &amp; parents
       </p>
     </div>
   );

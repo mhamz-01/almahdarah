@@ -228,9 +228,6 @@ export function HomeHeader() {
                         className="flex items-center justify-between rounded-2xl px-3 py-3.5 text-[17px] font-medium tracking-[-0.01em] text-ink transition-colors active:bg-primary-soft"
                       >
                         {l.label}
-                        <span aria-hidden className="text-muted">
-                          â†’
-                        </span>
                       </Link>
                     </li>
                   ))}
@@ -241,7 +238,7 @@ export function HomeHeader() {
                   onClick={() => setOpen(false)}
                   className="mt-2 flex h-[52px] items-center justify-center gap-2 rounded-full bg-primary text-[15.5px] font-semibold text-primary-ink sm:hidden"
                 >
-                  Book a free class <span aria-hidden>â†’</span>
+                  Book a free class <span aria-hidden>→</span>
                 </Link>
               </div>
             </div>

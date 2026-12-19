@@ -63,7 +63,7 @@ export function ReviewForm() {
         {submitted ? (
           <div className="rounded-2xl border border-green/30 bg-mint p-7 sm:p-9">
             <div className="flex h-14 w-14 items-center justify-center rounded-full bg-green/15">
-              <span className="text-2xl leading-none font-extrabold text-green">âœ“</span>
+              <span className="text-2xl leading-none font-extrabold text-green">✓</span>
             </div>
             <span className="mt-4 block font-mono text-xs tracking-[0.1em] text-green">
               REVIEW RECEIVED
@@ -89,7 +89,7 @@ export function ReviewForm() {
               Tell us about your experience
             </h1>
             <p className="mt-5 max-w-[48ch] text-[17px] leading-[1.6] text-text">
-              A minute of your time â€” your honest words help other Muslim families discover Al-Mahdrah.
+              A minute of your time — your honest words help other Muslim families discover Al-Mahdrah.
             </p>
 
             <div className="mt-8 flex max-w-[560px] flex-col gap-[18px]">
@@ -154,7 +154,7 @@ export function ReviewForm() {
                   value={form.reviewText}
                   onChange={(e) => updateField("reviewText", e.target.value)}
                   rows={5}
-                  placeholder="Share what your experience with Al-Mahdrah has been likeâ€¦"
+                  placeholder="Share what your experience with Al-Mahdrah has been like…"
                   className="resize-y rounded-xl border-[1.5px] border-border-strong bg-surface px-[15px] py-[13px] text-[14.5px] text-ink transition-colors focus:border-primary focus:shadow-[0_0_0_4px_rgba(17,130,163,0.16)] focus:outline-none"
                 />
               </label>
@@ -169,15 +169,15 @@ export function ReviewForm() {
                     : "cursor-not-allowed bg-surface-2 text-muted"
                 }`}
               >
-                {isSubmitting ? "Submittingâ€¦" : "Submit review"}
+                {isSubmitting ? "Submitting…" : "Submit review"}
               </button>
               {submitError && (
                 <p className="text-center text-sm font-semibold text-red-600">
-                  Something went wrong submitting your review â€” please try again.
+                  Something went wrong submitting your review — please try again.
                 </p>
               )}
               <p className="text-center text-xs text-muted">
-                ðŸ”’ Shared only with the Al-Mahdrah team â€” never sold or published without your permission.
+                🔒 Shared only with the Al-Mahdrah team — never sold or published without your permission.
               </p>
               <p className="text-center text-xs text-muted">
                 <Link href="/" className="underline hover:text-ink">

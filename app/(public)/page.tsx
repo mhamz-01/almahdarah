@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { HomeHeader } from "@/components/home/home-header";
 import { HomeHero } from "@/components/home/hero";
+import { DsBody } from "@/components/home/ds-body";
 import { Tension } from "@/components/home/tension";
 import { ReviewsSection } from "@/components/home/reviews-section";
 import { Method } from "@/components/home/method";
@@ -20,6 +21,7 @@ import { dsFontVariables } from "@/lib/fonts-v2";
 export default function Home() {
   return (
     <div data-ds="v2" className={`${dsFontVariables} min-h-screen`}>
+      <DsBody fonts={dsFontVariables} />
       <HomeHeader />
       <main>
         <HomeHero />

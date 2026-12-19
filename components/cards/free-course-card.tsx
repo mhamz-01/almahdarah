@@ -71,7 +71,7 @@ export function FreeCourseCard({
             type="button"
             className="inline-flex h-10 flex-1 items-center justify-center gap-[7px] rounded-full border-[1.5px] border-border-strong text-[12.5px] font-bold text-fg transition-colors duration-200 hover:border-primary hover:text-primary"
           >
-            Join community
+            Enroll now
           </button>
         </JoinCommunityDialog>
       </div>

@@ -73,8 +73,11 @@ export interface BookingFormState {
 
 export interface JoinCommunityFormState {
   name: string;
+  enrollingFor: "myself" | "my_child";
   age: string;
-  contact: string;
+  phone: string;
+  email: string;
+  country: string;
   message: string;
   courseTitle: string;
 }
