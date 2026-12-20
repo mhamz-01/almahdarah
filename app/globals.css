@@ -770,3 +770,124 @@ html.planner-dragging body {
 @media (prefers-reduced-motion: reduce) {
   .wk-node, .wk-fill, .wk-tick, .wk-ring, .wk-halo { animation: none; }
 }
+
+/* ------------------------------------------------------------------
+   Course story pages (data-story): the whole window takes the palette of
+   the Tafsīr carousel, including the nav, footer, popups and scrollbar.
+   ------------------------------------------------------------------ */
+body[data-ds]:has([data-story]),
+body:has([data-story]) [data-ds="v2"] {
+  --paper: #0a1a14;
+  --bg: #071410;
+  --ink: #ffffff;
+  --fg: #ffffff;
+  --text: #d5e0da;
+  --muted: #a3b5ab;
+  --surface: rgba(12, 34, 27, 0.94);
+  --surface-2: rgba(6, 20, 16, 0.6);
+  --mist: rgba(159, 227, 192, 0.14);
+  --mist-2: #12302a;
+  --mint: rgba(159, 227, 192, 0.14);
+  --border: rgba(159, 227, 192, 0.18);
+  --border-strong: rgba(159, 227, 192, 0.34);
+  --primary: #d9b45a;
+  --primary-ink: #0b1a14;
+  --primary-soft: rgba(217, 180, 90, 0.16);
+  --primary-2: #9fe3c0;
+  --accent: #d9b45a;
+  --green: #9fe3c0;
+  --gold: #d9b45a;
+  --navy: #0d2a21;
+  --logo-filter: invert(1) brightness(1.7);
+  --cream: #ecd9a4;
+  --shade: 5, 16, 12;
+  --deep: #06120e;
+}
+
+html:has([data-story]) {
+  color-scheme: dark;
+  background: #071410;
+  scrollbar-color: #8f7a41 #071410;
+}
+
+html:has([data-story]) body {
+  background: var(--bg);
+}
+
+body:has([data-story]) footer {
+  position: relative;
+  border-color: rgba(217, 180, 90, 0.35);
+  background: var(--deep);
+}
+
+/* al-Dāʾ wa al-Dawāʾ: the night-to-sunrise navy of its carousel */
+body[data-ds]:has([data-story="daa"]),
+body:has([data-story="daa"]) [data-ds="v2"] {
+  --paper: #0b1a2e;
+  --bg: #071222;
+  --text: #d3e0ea;
+  --muted: #9db0c4;
+  --surface: rgba(14, 30, 54, 0.94);
+  --surface-2: rgba(8, 20, 38, 0.6);
+  --mist: rgba(143, 217, 236, 0.14);
+  --mist-2: #122a48;
+  --mint: rgba(143, 217, 236, 0.14);
+  --border: rgba(143, 217, 236, 0.18);
+  --border-strong: rgba(143, 217, 236, 0.34);
+  --primary: #e8b54a;
+  --primary-ink: #0b1a2e;
+  --primary-soft: rgba(232, 181, 74, 0.16);
+  --primary-2: #8fd9ec;
+  --accent: #e8b54a;
+  --green: #8fd9ec;
+  --gold: #e8b54a;
+  --navy: #102542;
+  --cream: #f3d58c;
+  --shade: 5, 13, 28;
+  --deep: #050d1c;
+}
+
+html:has([data-story="daa"]) {
+  background: #071222;
+  scrollbar-color: #8f7a41 #071222;
+}
+
+html:has([data-story="daa"]) body {
+  background: #071222;
+}
+
+/* ʿUmdat al-Aḥkām: the red dusk to golden road of its carousel */
+body[data-ds]:has([data-story="hadith"]),
+body:has([data-story="hadith"]) [data-ds="v2"] {
+  --paper: #271014;
+  --bg: #1a090c;
+  --text: #ecd6d0;
+  --muted: #b89c97;
+  --surface: rgba(58, 20, 24, 0.94);
+  --surface-2: rgba(30, 9, 13, 0.6);
+  --mist: rgba(244, 185, 166, 0.14);
+  --mist-2: #3a171b;
+  --mint: rgba(244, 185, 166, 0.14);
+  --border: rgba(244, 185, 166, 0.18);
+  --border-strong: rgba(244, 185, 166, 0.34);
+  --primary: #eaa65c;
+  --primary-ink: #2a0d10;
+  --primary-soft: rgba(234, 166, 92, 0.16);
+  --primary-2: #f4b9a6;
+  --accent: #eaa65c;
+  --green: #f4b9a6;
+  --gold: #eaa65c;
+  --navy: #3d161b;
+  --cream: #f7d9a8;
+  --shade: 28, 8, 11;
+  --deep: #140608;
+}
+
+html:has([data-story="hadith"]) {
+  background: #1a090c;
+  scrollbar-color: #9a6a3c #1a090c;
+}
+
+html:has([data-story="hadith"]) body {
+  background: #1a090c;
+}

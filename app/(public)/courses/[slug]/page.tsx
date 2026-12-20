@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { V2Page } from "@/components/home/v2-page";
+import { TafsirStory } from "@/components/course-story/tafsir-story";
+import { DaaStory } from "@/components/course-story/daa-story";
+import { HadithStory } from "@/components/course-story/hadith-story";
 import { StickyEnrollBar } from "@/components/layout/sticky-enroll-bar";
 import { CourseHero } from "@/components/sections/course/course-hero";
 import { CourseOutcomes } from "@/components/sections/course/course-outcomes";
@@ -72,6 +75,24 @@ export default async function CoursePage({ params }: CoursePageProps) {
   if (course.type === "free") {
     const { data } = await getPublishedReviews();
     testimonials = reviewsForCourse(data ?? [], slug);
+  }
+
+  // these free courses are told as scroll stories, modelled on their Instagram carousels
+  const stories = { "quran-tafsir": TafsirStory, "arabic-language": DaaStory, "umdat-al-ahkam": HadithStory };
+  const Story = stories[slug as keyof typeof stories];
+  if (Story) {
+    return (
+      <V2Page bare>
+        <Story courseTitle={course.title}>
+          <CourseOutcomes outcomes={course.outcomes} />
+          <CourseCurriculum modules={course.modules} summaryOnly />
+          <CourseTeacher course={course} />
+          <CourseLogistics logistics={course.logistics} audience={course.audience} />
+          <CourseTestimonials testimonials={testimonials} />
+          <CourseFaqSection faqs={course.faqs} />
+        </Story>
+      </V2Page>
+    );
   }
 
   return (

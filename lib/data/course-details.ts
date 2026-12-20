@@ -907,7 +907,7 @@ export const courseDetails: CourseDetail[] = [
     category: "Language",
     title: "Arabic Language",
     subtitle:
-      "Read classical Arabic through Ad-Dā' wa ad-Dawā' by Ibn Taymiyyah, building vocabulary and grammar as you go — live, every week.",
+      "Read classical Arabic through Ad-Dā' wa ad-Dawā' by Ibn al-Qayyim, building vocabulary and grammar as you go — live, every week.",
     rating: "5.0",
     studentsLine: "100+ students enrolled",
     levelLine: "All levels",
@@ -925,7 +925,7 @@ export const courseDetails: CourseDetail[] = [
     formatLine: "Live weekly class",
     outcomes: [
       "Read and understand classical Arabic texts, not just translations",
-      "Study Ad-Dā' wa ad-Dawā' by Ibn Taymiyyah in the original Arabic",
+      "Study Ad-Dā' wa ad-Dawā' by Ibn al-Qayyim in the original Arabic",
       "Build vocabulary and reading comprehension gradually",
       "Strengthen understanding of Arabic grammar through application",
       "Use foundational texts like Al-Ājurrūmiyyah when needed",

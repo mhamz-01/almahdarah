@@ -22,7 +22,7 @@ export function CourseTestimonials({ testimonials }: CourseTestimonialsProps) {
 
       {/* Mobile: continuous smooth-scrolling slider */}
       <div
-        className="group relative mt-6 -mx-7 overflow-hidden sm:hidden"
+        className="group relative mt-6 overflow-hidden sm:hidden"
         style={{
           WebkitMaskImage: "linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent)",
           maskImage: "linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent)",

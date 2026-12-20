@@ -1,0 +1,242 @@
+/* colour tokens for this page live in app/globals.css, so the nav, footer and popup share them */
+.story {
+  position: relative;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-poppins), system-ui, sans-serif;
+}
+
+/* the track is exactly as tall as the story, so the picture can never spill onto the footer */
+.track {
+  position: absolute;
+  inset: 0;
+}
+
+/* stays put while the story scrolls over it */
+.backdrop {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.content {
+  position: relative;
+  text-shadow: 0 1px 18px rgba(var(--shade), 0.85);
+}
+
+.beat {
+  min-height: 100svh;
+  padding: clamp(100px, 14svh, 160px) 22px 40px;
+  text-align: center;
+}
+
+.copy {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* a soft shade behind the words so they read over the light from the window */
+.copy,
+.start {
+  background: radial-gradient(closest-side, rgba(var(--shade), 0.62), transparent);
+}
+
+.eyebrow {
+  color: var(--primary-2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.headline {
+  margin-top: 16px;
+  color: var(--ink);
+  font-size: clamp(31px, 6vw, 62px);
+  font-weight: 300;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.headline b {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.script {
+  display: block;
+  padding: 0.06em 0 0.12em;
+  color: var(--cream);
+  font-family: var(--font-story-script), cursive;
+  font-size: 1.65em;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.sub {
+  margin-top: 18px;
+  font-size: clamp(15px, 2vw, 20px);
+  font-weight: 300;
+}
+
+.sub strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.lead {
+  color: var(--ink);
+  font-size: clamp(15px, 2vw, 19px);
+}
+
+.lead b {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.arabic {
+  margin-top: 20px;
+  color: var(--cream);
+  font-family: var(--font-story-arabic), serif;
+  font-size: clamp(27px, 4.6vw, 42px);
+  line-height: 1.9;
+  text-wrap: balance;
+}
+
+.quote {
+  max-width: 34ch;
+  margin: 14px auto 0;
+  color: var(--ink);
+  font-size: clamp(17px, 2.6vw, 25px);
+  line-height: 1.5;
+}
+
+.source {
+  margin-top: 14px;
+  color: var(--primary-2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.next {
+  display: inline-block;
+  margin-top: 28px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gold);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.start {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 110px 20px 90px;
+  text-align: center;
+}
+
+.banner {
+  position: relative;
+  margin-top: 30px;
+  overflow: hidden;
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+}
+
+.banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.banner span {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(var(--shade), 0.85);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.points {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.points li {
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14.5px;
+}
+
+.points li b {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+@media (min-width: 720px) {
+  .points {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.closing {
+  margin-top: 34px;
+  color: var(--ink);
+  font-size: clamp(21px, 3.4vw, 32px);
+  font-weight: 300;
+}
+
+.closing b {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.cta {
+  margin-top: 26px;
+  height: 56px;
+  width: min(100%, 380px);
+  cursor: pointer;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--primary-ink);
+  font-size: 16px;
+  font-weight: 600;
+  text-shadow: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -14px rgba(217, 180, 90, 0.8);
+}
+
+.when {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.details {
+  background: linear-gradient(transparent, rgba(var(--shade), 0.7) 160px);
+  text-shadow: none;
+}
