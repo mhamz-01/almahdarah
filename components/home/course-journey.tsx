@@ -1,80 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { JoinCommunityDialog } from "@/components/community/join-community-dialog";
+import { CourseArt } from "./course-art";
+import { scenes } from "./course-scenes";
+import { CourseStep } from "./course-step";
 import type { FreeItem } from "./free-library";
-
-interface Scene {
-  /** how a visitor would say it: the chip they tap */
-  ask: string;
-  /** the opening line of the course's own page, and the words it sets in gold */
-  line: string;
-  turn: string;
-  folder: string;
-  ext: "jpg" | "svg";
-  /** the colours of that course's page */
-  bg: string;
-  accent: string;
-}
-
-const scenes: Record<string, Scene> = {
-  "quran-tafsir": {
-    ask: "I read, but don\u2019t understand",
-    line: "I\u2019ve finished it every Ramadan.",
-    turn: "But never understood it.",
-    folder: "tafsir",
-    ext: "jpg",
-    bg: "#04140f",
-    accent: "#d9b45a",
-  },
-  "umdat-al-ahkam": {
-    ask: "Am I praying right?",
-    line: "Every video says something different.",
-    turn: "Who do I follow?",
-    folder: "hadith",
-    ext: "svg",
-    bg: "#1a090c",
-    accent: "#eaa65c",
-  },
-  "arabic-language": {
-    ask: "I keep falling back",
-    line: "I tried everything.",
-    turn: "It only got worse.",
-    folder: "daa",
-    ext: "svg",
-    bg: "#071222",
-    accent: "#e8b54a",
-  },
-  "aqeedah-at-tadmuriyyah": {
-    ask: "I can\u2019t answer their doubts",
-    line: "They asked me why,",
-    turn: "and I had no answer.",
-    folder: "tadmuriyyah",
-    ext: "jpg",
-    bg: "#0b0a1f",
-    accent: "#d8b46a",
-  },
-  "aqeedah-al-wasitiyyah": {
-    ask: "What should I believe?",
-    line: "Everyone says something else about Allah.",
-    turn: "Who is right?",
-    folder: "wasitiyyah",
-    ext: "svg",
-    bg: "#08172c",
-    accent: "#e2bd62",
-  },
-  "arbaeen-nawawi": {
-    ask: "Where do I start?",
-    line: "There\u2019s so much to learn.",
-    turn: "Where do I even start?",
-    folder: "arbaeen",
-    ext: "svg",
-    bg: "#061c20",
-    accent: "#e2bd62",
-  },
-};
 
 /** slides `child` to the middle of its own row, without moving the page */
 function centre(row: HTMLElement | null, i: number) {
@@ -136,7 +68,6 @@ export function CourseJourney({ items }: { items: FreeItem[] }) {
       >
         {courses.map((it, i) => {
           const s = scenes[it.slug];
-          const art = `/assets/courses/${s.folder}`;
           return (
             <li
               key={it.slug}
@@ -145,16 +76,7 @@ export function CourseJourney({ items }: { items: FreeItem[] }) {
             >
               {/* the scene stops above the course details, so its figure is never hidden behind them */}
               <div aria-hidden className="absolute inset-x-0 top-0 bottom-[186px]">
-                <Image src={`${art}/night.${s.ext}`} alt="" fill sizes="(min-width:640px) 400px, 100vw" className="object-cover object-bottom" />
-                <Image
-                  src={`${art}/light.${s.ext}`}
-                  alt=""
-                  fill
-                  sizes="(min-width:640px) 400px, 100vw"
-                  className={`object-cover object-bottom transition-opacity duration-[1600ms] motion-reduce:transition-none ${
-                    i === current ? "opacity-100 delay-[1800ms]" : "opacity-0"
-                  }`}
-                />
+                <CourseArt scene={s} active={i === current} sizes="(min-width:640px) 400px, 100vw" />
                 <div
                   className="absolute inset-0"
                   style={{ background: `linear-gradient(180deg, ${s.bg}e6 0%, ${s.bg}99 30%, transparent 52%, transparent 80%, ${s.bg} 100%)` }}
@@ -194,6 +116,10 @@ export function CourseJourney({ items }: { items: FreeItem[] }) {
           );
         })}
       </ul>
+
+      <div className="mt-5 flex justify-center">
+        <CourseStep current={current} total={courses.length} onGo={(i) => centre(track.current, i)} />
+      </div>
     </div>
   );
 }
