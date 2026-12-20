@@ -6,6 +6,7 @@ import { DaaStory } from "@/components/course-story/daa-story";
 import { HadithStory } from "@/components/course-story/hadith-story";
 import { WasitiyyahStory } from "@/components/course-story/wasitiyyah-story";
 import { ArbaeenStory } from "@/components/course-story/arbaeen-story";
+import { TadmuriyyahStory } from "@/components/course-story/tadmuriyyah-story";
 import { StickyEnrollBar } from "@/components/layout/sticky-enroll-bar";
 import { CourseHero } from "@/components/sections/course/course-hero";
 import { CourseOutcomes } from "@/components/sections/course/course-outcomes";
@@ -86,6 +87,7 @@ export default async function CoursePage({ params }: CoursePageProps) {
     "umdat-al-ahkam": HadithStory,
     "aqeedah-al-wasitiyyah": WasitiyyahStory,
     "arbaeen-nawawi": ArbaeenStory,
+    "aqeedah-at-tadmuriyyah": TadmuriyyahStory,
   };
   const Story = stories[slug as keyof typeof stories];
   if (Story) {

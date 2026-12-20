@@ -3,8 +3,6 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-const IMAGE_ASPECT = 1.6; // the illustrations are 16:10
-
 const VERT = /* glsl */ `
   void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }
 `;
@@ -16,7 +14,7 @@ const FRAG = /* glsl */ `
   uniform sampler2D uNightSoft;
   uniform sampler2D uLightSoft;
   uniform vec2 uRes;
-  uniform float uMix, uBlur, uZoom, uTime;
+  uniform float uMix, uBlur, uZoom, uTime, uAspect;
 
   vec3 scene(vec2 uv) {
     return mix(texture2D(uNight, uv).rgb, texture2D(uLight, uv).rgb, uMix);
@@ -25,19 +23,32 @@ const FRAG = /* glsl */ `
   void main() {
     vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
     // cover the screen, keeping the floor in view; phones see the middle of the scene
-    float h = max(uRes.y, uRes.x / IMAGE_ASPECT) * uZoom;
-    float w = h * IMAGE_ASPECT;
+    // (an upright picture is not blown up to fill a wide screen: its blurred edges carry on to the sides)
+    bool upright = uAspect < 1.0;
+    float cover = max(uRes.y, uRes.x / uAspect);
+    float h = (upright ? min(cover, uRes.y * 1.25) : cover) * uZoom;
+    float w = h * uAspect;
     float u = (px.x - uRes.x * 0.5) / w + 0.5;
-    float v = (px.y - (uRes.y - h)) / h;
+    // on a wide screen an upright picture sits a little low, so its figure stays under the words
+    float drop = upright && uRes.x > uRes.y ? h * 0.08 : 0.0;
+    float v = (px.y - (uRes.y - h) - drop) / h;
     vec2 uv = vec2(u, 1.0 - v);
 
     vec3 soft = mix(texture2D(uNightSoft, uv).rgb, texture2D(uLightSoft, uv).rgb, uMix);
     vec3 col = mix(scene(uv), soft, smoothstep(0.0, 1.0, uBlur));
 
+    if (upright && w < uRes.x - 1.0) {
+      // the sides reflect only the outermost strip, so the figure is never repeated there
+      float edge = u < 0.0 ? -u * 0.4 : u > 1.0 ? 1.0 - (u - 1.0) * 0.4 : u;
+      vec2 at = vec2(edge, uv.y);
+      vec3 side = mix(texture2D(uNightSoft, at).rgb, texture2D(uLightSoft, at).rgb, uMix);
+      col = mix(col, side * (1.0 - 0.2 * uBlur), smoothstep(0.38, 0.5, abs(u - 0.5)));
+    }
+
     // slow shafts of light from the window once the scene turns golden
     float beam = sin((u * 9.0 + v * 6.0) + uTime * 0.25) * sin((u * 17.0 + v * 11.0) - uTime * 0.17);
     float window = smoothstep(1.1, 0.0, distance(vec2(u, v), vec2(0.6, 0.3)));
-    col += vec3(1.0, 0.76, 0.36) * max(beam, 0.0) * window * 0.16 * uMix * (1.0 - uBlur);
+    col += vec3(1.0, 0.76, 0.36) * max(beam, 0.0) * window * 0.16 * uMix * (1.0 - uBlur) * (upright ? 0.0 : 1.0);
 
     col *= mix(0.55, 1.0, smoothstep(0.4, 0.78, v)); // calmer behind the words
     col *= 1.0 - uBlur * 0.3;
@@ -87,7 +98,9 @@ const SOFTEN_FRAG = /* glsl */ `
 
 /** A blurred copy of a picture, made once: a horizontal then a vertical Gaussian pass at low resolution. */
 function soften(renderer: THREE.WebGLRenderer, source: THREE.Texture) {
-  const [first, second] = [0, 1].map(() => new THREE.WebGLRenderTarget(640, 400, { depthBuffer: false }));
+  const { width, height } = source.image as HTMLImageElement;
+  const [w, h] = width < height ? [400, 500] : [640, 400];
+  const [first, second] = [0, 1].map(() => new THREE.WebGLRenderTarget(w, h, { depthBuffer: false }));
   const material = new THREE.ShaderMaterial({
     uniforms: { uMap: { value: source }, uStep: { value: new THREE.Vector2() } },
     vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
@@ -101,8 +114,8 @@ function soften(renderer: THREE.WebGLRenderer, source: THREE.Texture) {
     renderer.setRenderTarget(target);
     renderer.render(mesh, camera);
   };
-  pass(source, first, 1.6 / 640, 0);
-  pass(first.texture, second, 0, 1.6 / 400);
+  pass(source, first, 1.6 / w, 0);
+  pass(first.texture, second, 0, 1.6 / h);
   renderer.setRenderTarget(null);
   first.dispose();
   material.dispose();
@@ -149,13 +162,13 @@ export function StoryBackdrop({ night, light }: { night: string; light: string }
       uTime: { value: 0 },
       uScroll: { value: 0 },
       uPixel: { value: ratio },
+      uAspect: { value: 1.6 },
     };
 
     const plane = new THREE.Mesh(
       new THREE.PlaneGeometry(2, 2),
       new THREE.ShaderMaterial({
         uniforms,
-        defines: { IMAGE_ASPECT: IMAGE_ASPECT.toFixed(2) },
         vertexShader: VERT,
         fragmentShader: FRAG,
       }),
@@ -203,6 +216,8 @@ export function StoryBackdrop({ night, light }: { night: string; light: string }
           t.minFilter = THREE.LinearFilter;
         }
         [uniforms.uNight.value, uniforms.uLight.value] = textures;
+        const picture = textures[0].image as HTMLImageElement;
+        uniforms.uAspect.value = picture.width / picture.height;
         softened = textures.map((t) => soften(renderer, t));
         [uniforms.uNightSoft.value, uniforms.uLightSoft.value] = softened.map((s) => s.texture);
         ready = true;

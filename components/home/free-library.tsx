@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { JoinCommunityDialog } from "@/components/community/join-community-dialog";
+import { CourseJourney } from "./course-journey";
 import { Tilt } from "./tilt";
 
 export interface FreeItem {
@@ -21,133 +22,6 @@ export interface FreeItem {
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Phones and tablets: one card per course, swiped sideways, with everything needed to enroll on it. */
-function CourseSwiper({ items }: { items: FreeItem[] }) {
-  const [current, setCurrent] = useState(0);
-  const track = useRef<HTMLUListElement>(null);
-  const n = items.length;
-
-  const onScroll = () => {
-    const el = track.current;
-    if (!el) return;
-    const middle = el.scrollLeft + el.clientWidth / 2;
-    const gaps = Array.from(el.children, (c) => {
-      const card = c as HTMLElement;
-      return Math.abs(card.offsetLeft + card.offsetWidth / 2 - middle);
-    });
-    setCurrent(gaps.indexOf(Math.min(...gaps)));
-  };
-
-  const show = (i: number) =>
-    track.current?.children[i]?.scrollIntoView({
-      behavior: "smooth",
-      block: "nearest",
-      inline: "center",
-    });
-
-  return (
-    <div className="mt-10 lg:hidden">
-      <ul
-        ref={track}
-        onScroll={onScroll}
-        className="relative -mx-7 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-7 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {items.map((it) => (
-          <li
-            key={it.slug}
-            className="flex w-[86%] flex-none snap-center flex-col overflow-hidden rounded-[20px] border border-border bg-surface shadow-[var(--shadow-md)] sm:w-[360px]"
-          >
-            <Link
-              href={`/courses/${it.slug}`}
-              aria-label={it.title}
-              className="relative block aspect-video bg-navy"
-            >
-              {it.image ? (
-                <Image
-                  src={it.image}
-                  alt=""
-                  fill
-                  sizes="(min-width:640px) 360px, 86vw"
-                  className="object-cover"
-                />
-              ) : (
-                <span
-                  dir="rtl"
-                  className="absolute inset-0 flex items-center justify-center px-5 text-center font-kufi text-[34px] leading-[1.25] text-accent"
-                >
-                  {it.ar}
-                </span>
-              )}
-              <span className="absolute top-3 left-3 rounded-full bg-[rgba(8,20,34,.65)] px-2.5 py-1 font-mono text-[10px] tracking-[0.1em] text-white backdrop-blur-sm">
-                {it.live ? "LIVE · WEEKLY" : "RECORDED SERIES"}
-              </span>
-            </Link>
-
-            <div className="flex flex-1 flex-col p-[18px]">
-              <span className="font-mono text-[11px] tracking-[0.1em] text-primary">
-                {it.subject}
-              </span>
-              <h3 className="mt-2 text-[21px] leading-[1.15] font-semibold tracking-[-0.025em] text-ink">
-                {it.title}
-              </h3>
-              {it.by && (
-                <p className="mt-1.5 text-[13.5px] text-muted">{it.by}</p>
-              )}
-              <p className="mt-3 line-clamp-3 text-[14.5px] leading-[1.55] text-text">
-                {it.desc}
-              </p>
-
-              <div className="mt-auto pt-4">
-                <p className="border-t border-border pt-3 text-[13px] leading-[1.5] text-muted">
-                  <b className="font-semibold text-ink">{it.duration}</b>
-                  <br />
-                  {it.schedule}
-                </p>
-                <JoinCommunityDialog courseTitle={it.title}>
-                  <button
-                    type="button"
-                    className="mt-4 flex h-[50px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-primary text-[15px] font-semibold text-primary-ink active:brightness-95"
-                  >
-                    Enroll now <span aria-hidden>→</span>
-                  </button>
-                </JoinCommunityDialog>
-                <Link
-                  href={`/courses/${it.slug}`}
-                  className="mt-1 flex h-11 items-center justify-center text-[14px] font-medium text-ink active:text-primary"
-                >
-                  See what&apos;s inside
-                </Link>
-              </div>
-            </div>
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-3 flex items-center justify-between gap-4">
-        <div className="flex items-center">
-          {items.map((it, i) => (
-            <button
-              key={it.slug}
-              type="button"
-              onClick={() => show(i)}
-              aria-label={`Show ${it.title}`}
-              aria-current={i === current}
-              className="flex h-8 items-center px-[3px]"
-            >
-              <span
-                className={`block h-1.5 rounded-full transition-all duration-300 ${i === current ? "w-6 bg-primary" : "w-1.5 bg-border-strong"}`}
-              />
-            </button>
-          ))}
-        </div>
-        <span className="font-mono text-xs text-muted">
-          {pad(current + 1)} / {pad(n)}
-        </span>
-      </div>
-    </div>
-  );
-}
-
 /** Auto-advancing showcase of the free courses (7s per slide, pauses on hover). */
 export function FreeLibrary({ items }: { items: FreeItem[] }) {
   const [idx, setIdx] = useState(0);
@@ -163,7 +37,7 @@ export function FreeLibrary({ items }: { items: FreeItem[] }) {
 
   return (
     <>
-      <CourseSwiper items={items} />
+      <CourseJourney items={items} />
       <div
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}

@@ -963,3 +963,39 @@ html:has([data-story="arbaeen"]) {
 html:has([data-story="arbaeen"]) body {
   background: #061c20;
 }
+
+/* al-Risālah al-Tadmuriyyah: the violet night and gold of its carousel */
+body[data-ds]:has([data-story="tadmuriyyah"]),
+body:has([data-story="tadmuriyyah"]) [data-ds="v2"] {
+  --paper: #171238;
+  --bg: #0b0a1f;
+  --text: #e2def8;
+  --muted: #a9a3cc;
+  --surface: rgba(23, 18, 56, 0.94);
+  --surface-2: rgba(11, 10, 31, 0.6);
+  --mist: rgba(191, 179, 242, 0.14);
+  --mist-2: #231c52;
+  --mint: rgba(191, 179, 242, 0.14);
+  --border: rgba(191, 179, 242, 0.2);
+  --border-strong: rgba(191, 179, 242, 0.38);
+  --primary: #d8b46a;
+  --primary-ink: #171238;
+  --primary-soft: rgba(216, 180, 106, 0.16);
+  --primary-2: #bfb3f2;
+  --accent: #d8b46a;
+  --green: #bfb3f2;
+  --gold: #d8b46a;
+  --navy: #231c52;
+  --cream: #f1e2b8;
+  --shade: 11, 10, 31;
+  --deep: #060512;
+}
+
+html:has([data-story="tadmuriyyah"]) {
+  background: #0b0a1f;
+  scrollbar-color: #8a7448 #0b0a1f;
+}
+
+html:has([data-story="tadmuriyyah"]) body {
+  background: #0b0a1f;
+}

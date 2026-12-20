@@ -14,14 +14,14 @@ const arabic = localFont({ src: "../../lib/fonts/amiri.ttf", variable: "--font-s
 
 /**
  * The frame every course story sits in. `name` picks the palette (see app/globals.css) and the folder
- * in public/assets/courses that holds the two scenes, night.svg and light.svg.
+ * in public/assets/courses that holds the two scenes, night and light, as `scene` files.
  */
-export function StoryShell({ name, children }: { name: "tafsir" | "daa" | "hadith" | "wasitiyyah" | "arbaeen"; children: ReactNode }) {
+export function StoryShell({ name, scene = "svg", children }: { name: "tafsir" | "daa" | "hadith" | "wasitiyyah" | "arbaeen" | "tadmuriyyah"; scene?: "svg" | "jpg"; children: ReactNode }) {
   return (
     <div data-story={name} className={`${styles.story} ${script.variable} ${arabic.variable}`}>
       <div className={styles.track}>
         <div className={styles.backdrop}>
-          <StoryBackdrop night={`/assets/courses/${name}/night.svg`} light={`/assets/courses/${name}/light.svg`} />
+          <StoryBackdrop night={`/assets/courses/${name}/night.${scene}`} light={`/assets/courses/${name}/light.${scene}`} />
         </div>
       </div>
       <ScrollRise />

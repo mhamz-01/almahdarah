@@ -4,7 +4,7 @@ import { Beat, Eyebrow, StoryShell, StoryStart, styles } from "./story-parts";
 /** The Tafsīr course page, told the way the three-slide carousel tells it. */
 export function TafsirStory({ courseTitle, children }: { courseTitle: string; children: ReactNode }) {
   return (
-    <StoryShell name="tafsir">
+    <StoryShell name="tafsir" scene="jpg">
         {/* slide 1: the problem */}
         <Beat>
           <Eyebrow>Sound familiar?</Eyebrow>
@@ -84,7 +84,7 @@ export function TafsirStory({ courseTitle, children }: { courseTitle: string; ch
               Its meanings, verse by verse, <strong>in a live tafseer course.</strong>
             </>
           }
-          banner={{ src: "/assets/courses/free-tafseer-baqarah.png", alt: "Quranic Tafseer, Surah al-Baqarah", width: 1600, height: 900 }}
+          banner={{ src: "/assets/courses/tafsir/banner.jpg", alt: "Quranic Tafseer, Surah al-Baqarah", width: 1672, height: 730 }}
           points={[
             <>What each verse{" "}<b>means</b></>,
             <>How it speaks to{" "}<b>your life</b></>,
