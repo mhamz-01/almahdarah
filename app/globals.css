@@ -891,3 +891,75 @@ html:has([data-story="hadith"]) {
 html:has([data-story="hadith"]) body {
   background: #1a090c;
 }
+
+/* al-ʿAqīdah al-Wāsiṭiyyah: the navy and gold of its banner */
+body[data-ds]:has([data-story="wasitiyyah"]),
+body:has([data-story="wasitiyyah"]) [data-ds="v2"] {
+  --paper: #0f2440;
+  --bg: #08172c;
+  --text: #d5e0f0;
+  --muted: #94a8c4;
+  --surface: rgba(22, 48, 82, 0.94);
+  --surface-2: rgba(8, 22, 42, 0.6);
+  --mist: rgba(150, 190, 240, 0.14);
+  --mist-2: #16335a;
+  --mint: rgba(150, 190, 240, 0.14);
+  --border: rgba(150, 190, 240, 0.18);
+  --border-strong: rgba(150, 190, 240, 0.34);
+  --primary: #e2bd62;
+  --primary-ink: #08172c;
+  --primary-soft: rgba(226, 189, 98, 0.16);
+  --primary-2: #a9cbf2;
+  --accent: #e2bd62;
+  --green: #a9cbf2;
+  --gold: #e2bd62;
+  --navy: #16335a;
+  --cream: #f6e3a8;
+  --shade: 8, 22, 42;
+  --deep: #050f1e;
+}
+
+html:has([data-story="wasitiyyah"]) {
+  background: #08172c;
+  scrollbar-color: #9a8244 #08172c;
+}
+
+html:has([data-story="wasitiyyah"]) body {
+  background: #08172c;
+}
+
+/* Arbaʿīn an-Nawawī: the deep teal of its banner */
+body[data-ds]:has([data-story="arbaeen"]),
+body:has([data-story="arbaeen"]) [data-ds="v2"] {
+  --paper: #0c2b2f;
+  --bg: #061c20;
+  --text: #d6ebe8;
+  --muted: #93b4b2;
+  --surface: rgba(16, 58, 62, 0.94);
+  --surface-2: rgba(6, 28, 32, 0.6);
+  --mist: rgba(140, 220, 214, 0.14);
+  --mist-2: #114247;
+  --mint: rgba(140, 220, 214, 0.14);
+  --border: rgba(140, 220, 214, 0.18);
+  --border-strong: rgba(140, 220, 214, 0.34);
+  --primary: #e2bd62;
+  --primary-ink: #061c20;
+  --primary-soft: rgba(226, 189, 98, 0.16);
+  --primary-2: #9fe0d8;
+  --accent: #e2bd62;
+  --green: #9fe0d8;
+  --gold: #e2bd62;
+  --navy: #114247;
+  --cream: #f6e3a8;
+  --shade: 6, 28, 32;
+  --deep: #031215;
+}
+
+html:has([data-story="arbaeen"]) {
+  background: #061c20;
+  scrollbar-color: #9a8244 #061c20;
+}
+
+html:has([data-story="arbaeen"]) body {
+  background: #061c20;
+}

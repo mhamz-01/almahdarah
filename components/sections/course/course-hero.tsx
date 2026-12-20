@@ -79,7 +79,8 @@ export function CourseHero({ course }: CourseHeroProps) {
             <div className="mt-5 flex items-center gap-2.5">
               <AvatarPlaceholder accent={course.accent} size={34} className="border-2 border-surface shadow-[var(--shadow-sm)]" />
               <span className="text-[13.5px] text-text">
-                Taught live by a dedicated <strong className="text-ink">{course.teacherRole}</strong>
+                {copy.isPaid ? "Taught live by a dedicated " : "Taught by "}
+                <strong className="text-ink">{copy.isPaid ? course.teacherRole : course.teacherName}</strong>
               </span>
             </div>
           </Reveal>
@@ -97,9 +98,11 @@ export function CourseHero({ course }: CourseHeroProps) {
                   </Button>
                 </JoinCommunityDialog>
               )}
-              <Button href="#curriculum" variant="outline" size="lg">
-                {copy.heroCtaSecondary}
-              </Button>
+              {copy.isPaid && (
+                <Button href="#curriculum" variant="outline" size="lg">
+                  {copy.heroCtaSecondary}
+                </Button>
+              )}
             </div>
             <p className="mt-3.5 text-[13px] text-muted">{copy.priceLine}</p>
           </Reveal>
@@ -136,7 +139,7 @@ export function CourseHero({ course }: CourseHeroProps) {
             <div className="flex flex-col gap-3.5 p-6">
               <span className="font-mono text-[11px] tracking-[0.1em] text-muted">THIS COURSE INCLUDES</span>
               <div className="grid grid-cols-2 gap-3">
-                {[moduleCountLine, course.durationLine, course.formatLine ?? copy.formatLine, copy.certLine].map((item) => (
+                {[...(copy.isPaid ? [moduleCountLine] : []), course.durationLine, course.formatLine ?? copy.formatLine, copy.certLine].map((item) => (
                   <div key={item} className="flex items-center gap-2">
                     <span className="h-1.5 w-1.5 rotate-45 bg-primary" />
                     <span className="text-[13px] text-text">{item}</span>

@@ -37,7 +37,7 @@ function sharedFaqs(type: "paid" | "free"): [CourseFaq, CourseFaq, CourseFaq] {
       q: isPaid ? "What happens after I book the free demo?" : "How do I join the class?",
       a: isPaid
         ? "You'll meet your teacher live for a short assessment and sample lesson — completely free, with no obligation to continue."
-        : "Tap \"Join for free\" on this page and you'll receive the class link through our community group — no approval wait.",
+        : "Tap \"Enroll now\" on this page and you'll receive the class link through our community group — no approval wait.",
     },
     {
       q: isPaid ? "Is payment handled on this website?" : "Is this really free, with no hidden steps?",
@@ -739,7 +739,7 @@ export const courseDetails: CourseDetail[] = [
     rating: "5.0",
     studentsLine: "100+ students enrolled",
     levelLine: "All levels",
-    teacherName: "Al-Mahdrah Teacher",
+    teacherName: "Haider bin Farooq",
     teacherRole: "Tafsīr Teacher",
     teacherBio:
       "Explains the meanings of the Qur'an through the understanding of the righteous predecessors (Salaf), the authentic Sunnah, and the works of reliable scholars of Ahl al-Sunnah.",
@@ -826,7 +826,7 @@ export const courseDetails: CourseDetail[] = [
     rating: "5.0",
     studentsLine: "100+ students enrolled",
     levelLine: "All levels",
-    teacherName: "Al-Mahdrah Teacher",
+    teacherName: "Haider bin Farooq",
     teacherRole: "Hadith Teacher",
     teacherBio:
       "Teaches the authentic narrations of Prophet Muhammad ﷺ on purification, prayer, fasting, zakah, Hajj and daily life, according to the methodology of Ahl al-Sunnah.",
@@ -911,7 +911,7 @@ export const courseDetails: CourseDetail[] = [
     rating: "5.0",
     studentsLine: "100+ students enrolled",
     levelLine: "All levels",
-    teacherName: "Al-Mahdrah Teacher",
+    teacherName: "Haider bin Farooq",
     teacherRole: "Arabic Teacher",
     teacherBio:
       "Teaches Arabic through direct reading of classical texts rather than grammar alone, helping students approach original Islamic works with growing confidence.",
@@ -997,7 +997,7 @@ export const courseDetails: CourseDetail[] = [
     rating: "5.0",
     studentsLine: "100+ students enrolled",
     levelLine: "Intermediate",
-    teacherName: "Al-Mahdrah Teacher",
+    teacherName: "Haider bin Farooq",
     teacherRole: "Aqīdah Teacher",
     teacherBio:
       "Teaches al-Risālah at-Tadmuriyyah line by line, tying each principle to the Qur'an, the authentic Sunnah and the understanding of the righteous predecessors.",
@@ -1078,7 +1078,7 @@ export const courseDetails: CourseDetail[] = [
     rating: "5.0",
     studentsLine: "100+ students enrolled",
     levelLine: "All levels",
-    teacherName: "Al-Mahdrah Teacher",
+    teacherName: "Haider bin Farooq",
     teacherRole: "Aqīdah Teacher",
     teacherBio:
       "Taught Al-'Aqeedah al-Wasitiyyah with textual evidence from the Qur'an and authentic Sunnah, following the understanding of the righteous predecessors.",
@@ -1178,7 +1178,7 @@ export const courseDetails: CourseDetail[] = [
     rating: "5.0",
     studentsLine: "100+ students enrolled",
     levelLine: "All levels",
-    teacherName: "Al-Mahdrah Teacher",
+    teacherName: "Haider bin Farooq",
     teacherRole: "Hadith Teacher",
     teacherBio:
       "Explains each of the forty hadiths with its wording, meaning and the lessons scholars have drawn from it, upon the methodology of Ahl al-Sunnah.",

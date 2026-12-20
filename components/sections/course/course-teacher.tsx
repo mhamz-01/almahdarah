@@ -8,6 +8,8 @@ interface CourseTeacherProps {
 }
 
 export function CourseTeacher({ course }: CourseTeacherProps) {
+  const isFree = course.type === "free";
+
   return (
     <section id="teacher" className="mx-auto max-w-[1240px] px-7 py-16 sm:py-20 lg:py-[96px]">
       <Reveal>
@@ -22,17 +24,23 @@ export function CourseTeacher({ course }: CourseTeacherProps) {
             <CoverPlaceholder accent={course.accent} className="h-full" />
           </div>
           <div>
-            <h3 className="text-2xl font-bold text-ink">{course.teacherRole}</h3>
-            <p className="mt-1 text-sm font-bold text-primary-2">Assigned after your free trial class</p>
+            <h3 className="text-2xl font-bold text-ink">{isFree ? course.teacherName : course.teacherRole}</h3>
+            <p className="mt-1 text-sm font-bold text-primary-2">
+              {isFree ? course.teacherRole : "Assigned after your free trial class"}
+            </p>
           </div>
           <p className="max-w-[52ch] text-[15px] text-text">{course.teacherBio}</p>
           <div className="flex flex-wrap gap-2.5">
-            <span className="rounded-full bg-mint px-3.5 py-1.5 text-[12.5px] font-bold text-primary-2">
-              Free trial class included
-            </span>
-            <span className="rounded-full border border-border bg-surface-2 px-3.5 py-1.5 text-[12.5px] font-bold text-text">
-              Male &amp; female teachers available
-            </span>
+            {!isFree && (
+              <>
+                <span className="rounded-full bg-mint px-3.5 py-1.5 text-[12.5px] font-bold text-primary-2">
+                  Free trial class included
+                </span>
+                <span className="rounded-full border border-border bg-surface-2 px-3.5 py-1.5 text-[12.5px] font-bold text-text">
+                  Male &amp; female teachers available
+                </span>
+              </>
+            )}
             <span className="rounded-full border border-border bg-surface-2 px-3.5 py-1.5 text-[12.5px] font-bold text-text">
               {course.studentsLine}
             </span>

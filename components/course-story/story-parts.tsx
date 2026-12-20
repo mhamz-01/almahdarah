@@ -16,7 +16,7 @@ const arabic = localFont({ src: "../../lib/fonts/amiri.ttf", variable: "--font-s
  * The frame every course story sits in. `name` picks the palette (see app/globals.css) and the folder
  * in public/assets/courses that holds the two scenes, night.svg and light.svg.
  */
-export function StoryShell({ name, children }: { name: "tafsir" | "daa" | "hadith"; children: ReactNode }) {
+export function StoryShell({ name, children }: { name: "tafsir" | "daa" | "hadith" | "wasitiyyah" | "arbaeen"; children: ReactNode }) {
   return (
     <div data-story={name} className={`${styles.story} ${script.variable} ${arabic.variable}`}>
       <div className={styles.track}>
@@ -52,10 +52,11 @@ interface StartProps {
   closing: ReactNode;
   courseTitle: string;
   when: string;
+  badge?: string;
 }
 
 /** The third slide: the course itself and the way to enroll. */
-export function StoryStart({ eyebrow, headline, sub, banner, points, closing, courseTitle, when }: StartProps) {
+export function StoryStart({ eyebrow, headline, sub, banner, points, closing, courseTitle, when, badge = "Live course" }: StartProps) {
   return (
     <section id="story-start" className={styles.start}>
       <Eyebrow>{eyebrow}</Eyebrow>
@@ -67,7 +68,7 @@ export function StoryStart({ eyebrow, headline, sub, banner, points, closing, co
       </p>
       <div data-rise className={styles.banner}>
         <Image {...banner} alt={banner.alt} sizes="(min-width: 880px) 820px, 100vw" />
-        <span>Live course</span>
+        {badge && <span>{badge}</span>}
       </div>
       <ul className={styles.points}>
         {points.map((point, i) => (
