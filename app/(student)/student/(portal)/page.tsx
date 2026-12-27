@@ -7,6 +7,7 @@ import { colorForSubject, dueMetaFor } from "@/lib/tasks";
 import { dailyReflections } from "@/lib/data/reflections";
 import { NextBadgeCard, StreakCard, StreakHelp, type TodayInfo } from "@/components/student/streak-panel";
 import { DailyReflection } from "@/components/student/daily-reflection";
+import { SteadyMessage } from "@/components/student/steady-message";
 import { ContinueLearning, type ResumeCard, type ResumeLesson } from "@/components/student/continue-learning";
 import { FreshTabs, type FreshClass, type FreshTask } from "@/components/student/fresh-tabs";import type {
   AttendanceRow,
@@ -20,6 +21,11 @@ import { FreshTabs, type FreshClass, type FreshTask } from "@/components/student
 } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
+
+/** Weeks in a row before a student gets the "steady" message. */
+const STEADY_WEEKS = 3;
+/** The owner's own account: always gets the message, so it can be checked on the live site. */
+const STEADY_TESTER = "mhz.1";
 
 
 function relativeDay(iso: string, todayIso: string): string {
@@ -267,6 +273,10 @@ export default async function StudentHomePage() {
       <DailyReflection items={reflections} />
 
       <StreakHelp />
+
+      {(stats.streak >= STEADY_WEEKS || student.username === STEADY_TESTER) && (
+        <SteadyMessage studentId={student.id} firstName={firstName} weeks={Math.max(stats.streak, STEADY_WEEKS)} />
+      )}
     </div>
   );
 }

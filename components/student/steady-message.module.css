@@ -1,0 +1,102 @@
+.scene {
+  display: block;
+  width: 100%;
+  border-radius: 21px 21px 0 0;
+}
+
+.dawn,
+.sun {
+  opacity: 0;
+  transition: opacity 2.2s ease;
+}
+
+.sun {
+  transform: translateY(50px);
+  transition: opacity 1.4s ease, transform 2.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.stars,
+.moon,
+.windows {
+  transition: opacity 1.6s ease;
+}
+
+.stars circle {
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
+.windows {
+  opacity: 0.35;
+}
+
+.scene[data-step="1"] .windows {
+  opacity: 1;
+  transition-delay: 3.8s;
+}
+
+.scene[data-step="2"] .dawn,
+.scene[data-step="2"] .windows {
+  opacity: 1;
+}
+
+.scene[data-step="2"] .sun {
+  opacity: 1;
+  transform: translateY(-46px);
+}
+
+.scene[data-step="2"] .stars,
+.scene[data-step="2"] .moon {
+  opacity: 0;
+}
+
+.lamp {
+  animation: hang 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+.day {
+  animation: appear 0.3s ease both;
+}
+
+.words {
+  text-wrap: balance;
+  animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.word {
+  animation: appear 0.7s ease both;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes hang {
+  from {
+    opacity: 0;
+    transform: translateY(-110px);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene *,
+  .words,
+  .word {
+    animation: none !important;
+    transition: none !important;
+  }
+}
