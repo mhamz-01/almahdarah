@@ -4,7 +4,8 @@
   display: flex;
   width: 100vw;
   margin-left: calc(50% - 50vw);
-  padding: 28px calc(50% - var(--card) / 2) 44px;
+  /* vw, not %: a percentage would follow the page column and leave the end cards short of the middle */
+  padding: 28px calc(50vw - var(--card) / 2) 44px;
   gap: var(--gap);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
