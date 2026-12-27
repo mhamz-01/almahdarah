@@ -16,7 +16,7 @@ const arabic = localFont({ src: "../../lib/fonts/amiri.ttf", variable: "--font-s
  * The frame every course story sits in. `name` picks the palette (see app/globals.css) and the folder
  * in public/assets/courses that holds the two scenes, night and light, as `scene` files.
  */
-export function StoryShell({ name, scene = "svg", children }: { name: "tafsir" | "daa" | "hadith" | "wasitiyyah" | "arbaeen" | "tadmuriyyah"; scene?: "svg" | "jpg"; children: ReactNode }) {
+export function StoryShell({ name, scene = "svg", children }: { name: "tafsir" | "daa" | "hadith" | "wasitiyyah" | "arbaeen" | "tadmuriyyah" | "kids"; scene?: "svg" | "jpg"; children: ReactNode }) {
   return (
     <div data-story={name} className={`${styles.story} ${script.variable} ${arabic.variable}`}>
       <div className={styles.track}>

@@ -7,6 +7,7 @@ import { HadithStory } from "@/components/course-story/hadith-story";
 import { WasitiyyahStory } from "@/components/course-story/wasitiyyah-story";
 import { ArbaeenStory } from "@/components/course-story/arbaeen-story";
 import { TadmuriyyahStory } from "@/components/course-story/tadmuriyyah-story";
+import { KidsStory } from "@/components/course-story/kids-story";
 import { StickyEnrollBar } from "@/components/layout/sticky-enroll-bar";
 import { CourseHero } from "@/components/sections/course/course-hero";
 import { CourseOutcomes } from "@/components/sections/course/course-outcomes";
@@ -62,8 +63,21 @@ export async function generateMetadata({ params }: CoursePageProps): Promise<Met
 
   if (!course) return {};
 
+  const title = `${course.title} | Al-Mahdrah Islamic Academy`;
+  if (slug === "quran-for-kids") {
+    // the thumbnail people see when the link is shared on WhatsApp, Facebook, etc.
+    const image = { url: "/assets/courses/kids/thumbnail.jpg", width: 1200, height: 630, alt: course.title };
+    return {
+      metadataBase: new URL("https://www.almahdrah.com"),
+      title,
+      description: course.subtitle,
+      openGraph: { title, description: course.subtitle, url: `/courses/${slug}`, images: [image] },
+      twitter: { card: "summary_large_image", title, description: course.subtitle, images: [image.url] },
+    };
+  }
+
   return {
-    title: `${course.title} | Al-Mahdrah Islamic Academy`,
+    title,
     description: course.subtitle,
   };
 }
@@ -78,6 +92,18 @@ export default async function CoursePage({ params }: CoursePageProps) {
   if (course.type === "free") {
     const { data } = await getPublishedReviews();
     testimonials = reviewsForCourse(data ?? [], slug);
+  }
+
+  if (slug === "quran-for-kids") {
+    const { data } = await getPublishedReviews();
+    return (
+      <V2Page bare>
+        <KidsStory course={course}>
+          <CourseTestimonials testimonials={reviewsForCourse(data ?? [], slug)} />
+          <CourseFaqSection faqs={course.faqs} />
+        </KidsStory>
+      </V2Page>
+    );
   }
 
   // these free courses are told as scroll stories, modelled on their Instagram carousels

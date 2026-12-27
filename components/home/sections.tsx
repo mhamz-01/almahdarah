@@ -4,6 +4,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { FreeLibrary } from "./free-library";
 import { Schedule, type ClassSlot } from "./schedule";
 import { Programmes } from "./programmes";
+import { FeaturedProgramme } from "./featured-programme";
 import { faculty } from "@/lib/data/faculty";
 import { freeCourses, mentoredCourses } from "@/lib/data/courses";
 import { freeCourseExtras } from "@/lib/data/home-v2-free";
@@ -108,7 +109,12 @@ export function ProgrammesSection() {
             </p>
           </Reveal>
         </div>
-        <Programmes courses={mentoredCourses} />
+        {mentoredCourses
+          .filter((c) => c.featured)
+          .map((c) => (
+            <FeaturedProgramme key={c.slug} course={c} />
+          ))}
+        <Programmes courses={mentoredCourses.filter((c) => !c.featured)} />
       </div>
     </section>
   );

@@ -1,0 +1,111 @@
+/* A row of cards moved by hand. Each <li> carries --p: how many cards it is from the middle (−2 … 2). */
+.rail {
+  position: relative;
+  display: flex;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 28px calc(50% - var(--card) / 2) 44px;
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.rail > li {
+  --a: max(var(--p, 0), -1 * var(--p, 0));
+  position: relative;
+  width: var(--card);
+  flex: none;
+  scroll-snap-align: center;
+}
+
+.rail[data-dragging="true"] {
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+@media (hover: hover) {
+  .rail {
+    cursor: grab;
+  }
+
+  .rail[data-dragging="true"],
+  .rail[data-dragging="true"] * {
+    cursor: grabbing;
+  }
+}
+
+.face {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 24px;
+  will-change: transform;
+}
+
+/* cards away from the middle fall into shade */
+.face::after {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  background: #050a16;
+  opacity: calc(var(--a) * var(--shade-by));
+  content: "";
+  pointer-events: none;
+}
+
+/* free courses: a gallery whose walls turn in to face you */
+.gallery {
+  --card: min(80vw, 350px);
+  --gap: 0px;
+  --shade-by: 0.24;
+}
+
+.gallery .face {
+  transform: perspective(1200px) translateX(calc(var(--p, 0) * -5%)) rotateY(calc(var(--p, 0) * -24deg)) scale(calc(1 - var(--a) * 0.07));
+}
+
+/* mentored programmes: a deck, each card tucked behind the one in front */
+.deck {
+  --card: min(76vw, 330px);
+  --gap: 0px;
+  --shade-by: 0.2;
+}
+
+.deck .face {
+  box-shadow: 0 24px 44px -22px rgba(5, 15, 35, 0.7);
+  transform: translateX(calc(var(--p, 0) * -22%)) scale(calc(1 - var(--a) * 0.12));
+}
+
+/* things inside a card that drift against the scroll */
+.drift {
+  transform: translateX(calc(var(--p, 0) * var(--by, 24px)));
+}
+
+@media (min-width: 1024px) {
+  .gallery {
+    --card: 460px;
+  }
+
+  .deck {
+    --card: 390px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery,
+  .deck {
+    --gap: 16px;
+  }
+
+  .gallery .face,
+  .deck .face,
+  .drift {
+    transform: none;
+  }
+}

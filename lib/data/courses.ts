@@ -2,6 +2,17 @@ import type { MentoredCourse, FreeCourse } from "@/lib/types";
 
 export const mentoredCourses: MentoredCourse[] = [
   {
+    slug: "quran-for-kids",
+    index: "00",
+    category: "For busy parents",
+    title: "Qur'an & Islamic Studies for Kids",
+    description:
+      "Qur'an, Tajweed, manners and a confident Muslim identity, taught live and one-to-one by a teacher who knows your child.",
+    meta: ["Ages 6–10", "Live 1:1", "From home"],
+    accent: "gold",
+    featured: true,
+  },
+  {
     slug: "noorani-qaida",
     index: "01",
     category: "Qur'an",

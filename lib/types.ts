@@ -34,6 +34,8 @@ export interface MentoredCourse {
   meta: string[];
   accent: AccentToken;
   popular?: boolean;
+  /** shown alone, full width, above the other programmes */
+  featured?: boolean;
 }
 
 export interface FreeCourse {

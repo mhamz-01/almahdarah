@@ -56,6 +56,100 @@ function sharedFaqs(type: "paid" | "free"): [CourseFaq, CourseFaq, CourseFaq] {
 
 export const courseDetails: CourseDetail[] = [
   {
+    slug: "quran-for-kids",
+    type: "paid",
+    category: "For busy parents",
+    title: "Qur'an & Islamic Studies for Kids",
+    subtitle:
+      "Live one-to-one classes for ages 6–10: Qur'an and Tajweed, basic Islamic studies, manners and Muslim identity. Book a free demo and meet the teacher first.",
+    rating: "5",
+    studentsLine: "1:1 live classes",
+    levelLine: "Ages 6–10, from the first letter",
+    teacherName: "Al-Mahdrah Teacher",
+    teacherRole: "Children's Qur'an & Islamic Studies Teacher",
+    teacherBio:
+      "One teacher who learns your child's name, level and pace, and stays with them class after class. Separate male and female teachers are available.",
+    teacherQuote: "The seed is already there. Now help it grow.",
+    heroQuote: "No child is born except upon the fitrah.",
+    heroQuoteSource: "Prophet Muhammad ﷺ · Bukhari & Muslim",
+    durationLine: "At your child's pace",
+    statStudents: "50+",
+    accent: "gold",
+    outcomes: [
+      "Recognise and pronounce the Arabic letters correctly",
+      "Read from the Qur'an with basic Tajweed",
+      "Recite al-Fatihah and short surahs for their salah",
+      "Know the basics of what a Muslim believes and how we worship",
+      "Practise good manners at home, at school and with friends",
+      "Feel confident and happy about being Muslim",
+    ],
+    modules: [
+      {
+        title: "Qur'an & Tajweed",
+        meta: "Reading",
+        lessons: ["Arabic letters and their sounds", "Joining letters and reading words", "Basic Tajweed", "Al-Fatihah and short surahs"],
+      },
+      {
+        title: "Islamic Studies",
+        meta: "Knowing",
+        lessons: ["Who Allah is, and what we believe", "Wudu and salah", "Everyday du'as"],
+      },
+      {
+        title: "Manners & Character",
+        meta: "Living",
+        lessons: ["Honesty and kindness", "Respect for parents and teachers", "Good words and good company"],
+      },
+      {
+        title: "Muslim Identity",
+        meta: "Standing firm",
+        lessons: ["Being Muslim with confidence", "Choosing right when others don't"],
+      },
+    ],
+    logistics: [
+      { label: "Format", value: "Live online, one-to-one" },
+      { label: "Ages", value: "6–10" },
+      { label: "Sessions", value: "Short and focused" },
+      { label: "Days & times", value: "Arranged around your family" },
+      { label: "Teachers", value: "Male and female teachers available" },
+      { label: "For parents", value: "Regular progress updates" },
+    ],
+    audience: [
+      "Parents whose work or home life leaves little time to teach",
+      "Children starting from the very first letter",
+      "Children who can read a little but need their Tajweed corrected",
+    ],
+    testimonials: [],
+    ctaHeadline: "Meet the teacher first. Then decide.",
+    ctaSub: "Book a free demo class and see how your child responds.",
+    steps: [
+      { num: "1", title: "Book a free demo", text: "Tell us your child's age and pick a time that suits you." },
+      { num: "2", title: "Meet the teacher", text: "Your child has a live class. You see how they teach and where your child stands." },
+      { num: "3", title: "Choose your hours", text: "Happy with it? Settle the days and hours that fit your family." },
+    ],
+    faqs: [
+      {
+        q: "My child doesn't know a single Arabic letter. Is that okay?",
+        a: "Yes. Many children begin exactly there. The teacher starts from Alif and moves at your child's pace.",
+      },
+      {
+        q: "Do I need to sit in on the classes?",
+        a: "You don't have to teach or prepare anything. You are welcome to sit nearby, especially in the first few classes, and the teacher will keep you updated on progress.",
+      },
+      {
+        q: "Will my child have the same teacher each time?",
+        a: "Yes. One teacher, one-to-one, so they get to know your child and nothing has to start over.",
+      },
+      {
+        q: "Can I ask for a female teacher?",
+        a: "Yes. Male and female teachers are both available. Mention your preference in the notes when you book.",
+      },
+      {
+        q: "What happens after the free demo?",
+        a: "There is no obligation. If you and your child are happy, you and the teacher agree on the days, hours and arrangements that suit your family before anything begins.",
+      },
+    ],
+  },
+  {
     slug: "noorani-qaida",
     type: "paid",
     category: "Qur'an",
