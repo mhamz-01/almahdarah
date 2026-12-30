@@ -30,6 +30,8 @@ const COLLAPSED_WIDTH = 68;
 interface StudentPortalShellProps {
   student: StudentProfile;
   emailPrefs: EmailRemindersProps;
+  /** The week ʿUmdat al-Ahkam is celebrated: shows a small mark in the sidebar on every page. */
+  umdahWeek: boolean;
   unreadCount: number;
   initialCollapsed: boolean;
   children: ReactNode;
@@ -69,7 +71,7 @@ function useThemeSwitch() {
   return { isDark, mounted, toggle: () => setTheme(isDark ? "light" : "dark") };
 }
 
-export function StudentPortalShell({ student, emailPrefs, unreadCount, initialCollapsed, children }: StudentPortalShellProps) {
+export function StudentPortalShell({ student, emailPrefs, umdahWeek, unreadCount, initialCollapsed, children }: StudentPortalShellProps) {
   const pathname = usePathname();
   const router = useRouter();
   const theme = useThemeSwitch();
@@ -235,8 +237,15 @@ export function StudentPortalShell({ student, emailPrefs, unreadCount, initialCo
           })}
         </nav>
 
+        {umdahWeek && !compact && (
+          <Link href="/student" className="mt-auto mb-3 block rounded-[12px] bg-navy px-3.5 py-3 text-white">
+            <span className="block text-[13.5px] font-semibold">&lsquo;Umdat al-Ahkam</span>
+            <span className="block text-[12px] text-gold">Book completed, alhamdulillah</span>
+          </Link>
+        )}
+
         {/* Footer: theme + sign out */}
-        <div className="mt-auto flex flex-col gap-0.5 border-t border-border pt-3">
+        <div className={`${umdahWeek && !compact ? "" : "mt-auto"} flex flex-col gap-0.5 border-t border-border pt-3`}>
           {/* A switch: the label always says "Dark mode", the knob shows whether it is on. */}
           <button
             type="button"

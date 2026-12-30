@@ -1036,3 +1036,61 @@ html:has([data-story="kids"]) {
 html:has([data-story="kids"]) body {
   background: #070d1f;
 }
+
+/* ---------------------------------------------------------------------------
+   The week the portal celebrates finishing ʿUmdat al-Ahkam (lib/celebration.ts):
+   the dusk red and gold of the course page, in light and dark. The body carries
+   the tokens too, so dialogs match.
+--------------------------------------------------------------------------- */
+body[data-ds]:has([data-celebration="umdah"]),
+body:has([data-celebration="umdah"]) [data-ds="v2"] {
+  --paper: #fdf8f0;
+  --bg: #fdf8f0;
+  --surface: #fffdf9;
+  --surface-2: #f7ebdb;
+  --mist-2: #f5e6d3;
+  --mint: #f5e6d3;
+  --ink: #3a1216;
+  --fg: #3a1216;
+  --text: #5e4340;
+  --muted: #866b64;
+  --border: rgba(58, 18, 22, 0.12);
+  --border-strong: rgba(58, 18, 22, 0.24);
+  --primary: #a04e1f;
+  --primary-2: #8a3a2c;
+  --primary-soft: #fae8d3;
+  --accent: #c9893a;
+  --accent-soft: #f9ead0;
+  --navy: #4a191d;
+  --gold: #eab25e;
+  --pattern: rgba(160, 78, 31, 0.08);
+}
+html:has([data-celebration="umdah"]) {
+  scrollbar-color: #c9893a #f7ebdb;
+}
+html[data-theme="dark"]:has([data-celebration="umdah"]) {
+  scrollbar-color: #9a6a3c #1a090c;
+}
+[data-theme="dark"] body[data-ds]:has([data-celebration="umdah"]),
+[data-theme="dark"] body:has([data-celebration="umdah"]) [data-ds="v2"] {
+  --paper: #1a090c;
+  --bg: #1a090c;
+  --surface: #2a1216;
+  --surface-2: #3a1a1e;
+  --mist-2: #3a1a1e;
+  --mint: #3a1a1e;
+  --ink: #fbeee2;
+  --fg: #fbeee2;
+  --text: #e3cbc3;
+  --muted: #b1958e;
+  --border: rgba(244, 185, 166, 0.14);
+  --border-strong: rgba(244, 185, 166, 0.28);
+  --primary: #d07a35;
+  --primary-2: #f4b9a6;
+  --primary-soft: #45211b;
+  --accent: #eaa65c;
+  --accent-soft: #40241a;
+  --navy: #3d161b;
+  --gold: #eaa65c;
+  --pattern: rgba(244, 185, 166, 0.06);
+}

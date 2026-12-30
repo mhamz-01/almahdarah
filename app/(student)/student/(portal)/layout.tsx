@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { SIDEBAR_COOKIE } from "@/lib/student-sidebar";
+import { isUmdahWeek } from "@/lib/celebration";
 import { getStudentSession } from "@/lib/get-student-session";
 import { createSupabaseAdminClient } from "@/lib/supabase-admin";
 import { StudentPortalShell } from "@/components/student/student-portal-shell";
@@ -31,8 +32,10 @@ export default async function StudentPortalLayout({ children }: { children: Reac
   const student = studentRes.data as StudentAuthRow | null;
   if (!student) redirect("/student/login");
 
+  const umdahWeek = isUmdahWeek(new Date());
+
   return (
-    <>
+    <div data-celebration={umdahWeek ? "umdah" : undefined}>
       <StudentPortalShell
         student={{
           name: student.name,
@@ -50,11 +53,12 @@ export default async function StudentPortalLayout({ children }: { children: Reac
           initialReminder: prefs?.plan_reminder ?? false,
           initialDays: prefs?.reminder_days ?? [1, 2, 3, 4, 5],
         }}
+        umdahWeek={umdahWeek}
         unreadCount={unreadRes.count ?? 0}
         initialCollapsed={(await cookies()).get(SIDEBAR_COOKIE)?.value === "collapsed"}
       >
         {children}
       </StudentPortalShell>
-    </>
+    </div>
   );
 }

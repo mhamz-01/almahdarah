@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { isUmdahWeek } from "@/lib/celebration";
 import { getStudentSession } from "@/lib/get-student-session";
 import { createSupabaseAdminClient } from "@/lib/supabase-admin";
 import { addDaysIso, computeStudentStats, slotOn } from "@/lib/students";
@@ -8,6 +9,7 @@ import { dailyReflections } from "@/lib/data/reflections";
 import { NextBadgeCard, StreakCard, StreakHelp, type TodayInfo } from "@/components/student/streak-panel";
 import { DailyReflection } from "@/components/student/daily-reflection";
 import { SteadyMessage } from "@/components/student/steady-message";
+import { UmdahCelebration } from "@/components/student/umdah-celebration";
 import { ContinueLearning, type ResumeCard, type ResumeLesson } from "@/components/student/continue-learning";
 import { FreshTabs, type FreshClass, type FreshTask } from "@/components/student/fresh-tabs";import type {
   AttendanceRow,
@@ -246,6 +248,8 @@ export default async function StudentHomePage() {
   const firstName = student.name.split(" ")[0];
   const dateLabel = now.toLocaleDateString("en-US", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
   const reflections = dailyReflections(now);
+  const umdahWeek = isUmdahWeek(now);
+  const umdahCourse = courses.find((c) => /umda/i.test(c.title));
 
   return (
     <div className="max-w-[1040px]">
@@ -255,6 +259,15 @@ export default async function StudentHomePage() {
           Assalamu alaikum, {firstName}
         </h1>
       </header>
+
+      {umdahWeek && (
+        <UmdahCelebration
+          studentId={student.id}
+          firstName={firstName}
+          lastLoginAt={student.last_login_at}
+          courseHref={umdahCourse ? `/student/courses/${umdahCourse.id}` : null}
+        />
+      )}
 
       <StreakCard stats={stats} today={today} todayIso={todayIso} timeByDay={timeByDay} />
 
@@ -274,7 +287,8 @@ export default async function StudentHomePage() {
 
       <StreakHelp />
 
-      {(stats.streak >= STEADY_WEEKS || student.username === STEADY_TESTER) && (
+      {/* waits until the celebration week is over, so two messages never open together */}
+      {!umdahWeek && (stats.streak >= STEADY_WEEKS || student.username === STEADY_TESTER) && (
         <SteadyMessage studentId={student.id} firstName={firstName} weeks={Math.max(stats.streak, STEADY_WEEKS)} />
       )}
     </div>
