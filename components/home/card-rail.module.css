@@ -1,4 +1,7 @@
-/* A row of cards moved by hand. Each <li> carries --p: how many cards it is from the middle (−2 … 2). */
+/*
+ * A row of cards moved by hand. Each card's depth is a scroll-driven animation running from two cards
+ * right of the middle (0%) to two cards left of it (100%), so the browser can move it off the main thread.
+ */
 .rail {
   position: relative;
   display: flex;
@@ -8,6 +11,7 @@
   padding: 28px calc(50vw - var(--card) / 2) 44px;
   gap: var(--gap);
   overflow-x: auto;
+  overflow-y: hidden;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
@@ -18,11 +22,11 @@
 }
 
 .rail > li {
-  --a: max(var(--p, 0), -1 * var(--p, 0));
   position: relative;
   width: var(--card);
   flex: none;
   scroll-snap-align: center;
+  view-timeline: --card-view inline;
 }
 
 .rail[data-dragging="true"] {
@@ -46,6 +50,8 @@
   height: 100%;
   overflow: hidden;
   border-radius: 24px;
+  transform: scale(var(--back));
+  transition: transform 0.35s ease-out;
   will-change: transform;
 }
 
@@ -55,9 +61,18 @@
   z-index: 5;
   inset: 0;
   background: #050a16;
-  opacity: calc(var(--a) * var(--shade-by));
+  opacity: var(--shade-by);
+  transition: opacity 0.35s ease-out;
   content: "";
   pointer-events: none;
+}
+
+.rail > li[data-current] .face {
+  transform: none;
+}
+
+.rail > li[data-current] .face::after {
+  opacity: 0;
 }
 
 /* free courses: a gallery whose walls turn in to face you */
@@ -65,27 +80,19 @@
   --card: min(80vw, 350px);
   --gap: 0px;
   --shade-by: 0.24;
+  --back: 0.93;
 }
 
-.gallery .face {
-  transform: perspective(1200px) translateX(calc(var(--p, 0) * -5%)) rotateY(calc(var(--p, 0) * -24deg)) scale(calc(1 - var(--a) * 0.07));
-}
-
-/* mentored programmes: a deck, each card tucked behind the one in front */
+/* mentored programmes: side by side, so every title can be read before it is brought forward */
 .deck {
-  --card: min(76vw, 330px);
-  --gap: 0px;
-  --shade-by: 0.2;
+  --card: min(80vw, 330px);
+  --gap: 12px;
+  --shade-by: 0.14;
+  --back: 0.95;
 }
 
 .deck .face {
-  box-shadow: 0 24px 44px -22px rgba(5, 15, 35, 0.7);
-  transform: translateX(calc(var(--p, 0) * -22%)) scale(calc(1 - var(--a) * 0.12));
-}
-
-/* things inside a card that drift against the scroll */
-.drift {
-  transform: translateX(calc(var(--p, 0) * var(--by, 24px)));
+  box-shadow: 0 18px 32px -20px rgba(5, 15, 35, 0.6);
 }
 
 @media (min-width: 1024px) {
@@ -94,19 +101,85 @@
   }
 
   .deck {
-    --card: 390px;
+    --card: 380px;
+    --gap: 20px;
+  }
+}
+
+/* browsers without scroll-driven animations keep the simple step above: the middle card comes forward */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rail .face,
+    .rail .face::after {
+      --reach: calc(2 * (var(--card) + var(--gap)));
+      transition: none;
+      animation: shade linear both;
+      animation-timeline: --card-view;
+      animation-range: cover calc(50% - var(--reach)) cover calc(50% + var(--reach));
+    }
+
+    .gallery .face {
+      animation-name: turn;
+    }
+
+    .deck .face {
+      animation-name: recede;
+    }
+  }
+}
+
+@keyframes shade {
+  0%,
+  100% {
+    opacity: calc(2 * var(--shade-by));
+  }
+  25%,
+  75% {
+    opacity: var(--shade-by);
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes turn {
+  0% {
+    transform: perspective(1200px) translateX(-10%) rotateY(-48deg) scale(0.86);
+  }
+  25% {
+    transform: perspective(1200px) translateX(-5%) rotateY(-24deg) scale(0.93);
+  }
+  50% {
+    transform: perspective(1200px) translateX(0%) rotateY(0deg) scale(1);
+  }
+  75% {
+    transform: perspective(1200px) translateX(5%) rotateY(24deg) scale(0.93);
+  }
+  100% {
+    transform: perspective(1200px) translateX(10%) rotateY(48deg) scale(0.86);
+  }
+}
+
+@keyframes recede {
+  0%,
+  25%,
+  75%,
+  100% {
+    transform: scale(0.95);
+  }
+  50% {
+    transform: scale(1);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gallery,
-  .deck {
+  .rail {
     --gap: 16px;
   }
 
-  .gallery .face,
-  .deck .face,
-  .drift {
+  .rail .face,
+  .rail .face::after {
     transform: none;
+    transition: none;
   }
 }

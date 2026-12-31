@@ -21,14 +21,14 @@ export interface FreeItem {
 }
 
 /** The thoughts a visitor might recognise as their own; picking one brings its course forward. */
-function Thoughts({ items, current, go }: { items: FreeItem[]; current: number; go: (i: number) => void }) {
+function Thoughts({ items, current, settled, go }: { items: FreeItem[]; current: number; settled: number; go: (i: number) => void }) {
   const row = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = row.current;
-    const chip = el?.children[current] as HTMLElement | undefined;
+    const chip = el?.children[settled] as HTMLElement | undefined;
     if (el && chip) el.scrollTo({ left: chip.offsetLeft - (el.clientWidth - chip.offsetWidth) / 2, behavior: "smooth" });
-  }, [current]);
+  }, [settled]);
 
   return (
     <div className="mt-10 lg:mt-12">

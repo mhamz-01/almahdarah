@@ -5,7 +5,8 @@ export interface Scene {
   line: string;
   turn: string;
   folder: string;
-  ext: "jpg" | "svg";
+  /** webp scenes are bitmaps of the svg beside them: drawing its blurs live made the row stall */
+  ext: "jpg" | "webp";
   /** the colours of that course's page */
   bg: string;
   accent: string;
@@ -26,7 +27,7 @@ export const scenes: Record<string, Scene> = {
     line: "Every video says something different.",
     turn: "Who do I follow?",
     folder: "hadith",
-    ext: "svg",
+    ext: "webp",
     bg: "#1a090c",
     accent: "#eaa65c",
   },
@@ -35,7 +36,7 @@ export const scenes: Record<string, Scene> = {
     line: "I tried everything.",
     turn: "It only got worse.",
     folder: "daa",
-    ext: "svg",
+    ext: "webp",
     bg: "#071222",
     accent: "#e8b54a",
   },
@@ -53,7 +54,7 @@ export const scenes: Record<string, Scene> = {
     line: "Everyone says something else about Allah.",
     turn: "Who is right?",
     folder: "wasitiyyah",
-    ext: "svg",
+    ext: "webp",
     bg: "#08172c",
     accent: "#e2bd62",
   },
@@ -62,7 +63,7 @@ export const scenes: Record<string, Scene> = {
     line: "There\u2019s so much to learn.",
     turn: "Where do I even start?",
     folder: "arbaeen",
-    ext: "svg",
+    ext: "webp",
     bg: "#061c20",
     accent: "#e2bd62",
   },
