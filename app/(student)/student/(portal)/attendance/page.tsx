@@ -1,8 +1,10 @@
 import { redirect } from "next/navigation";
+import { Suspense } from "react";
 import { getStudentSession } from "@/lib/get-student-session";
 import { createSupabaseAdminClient } from "@/lib/supabase-admin";
 import { loadStudentStreakContext } from "@/lib/class-calendar";
 import { addDaysIso, computeStudentStats, slotOn } from "@/lib/students";
+import { ClassActions } from "@/components/student/notes/class-actions";
 import { PunchButton } from "@/components/student/punch-button";
 import { AttendanceDay } from "@/components/student/attendance-day-action";
 import type { AttendanceRow, AttendanceWeek, DayStatus, StudentAuthRow, StudentWithStats } from "@/lib/types";
@@ -162,7 +164,14 @@ export default async function StudentAttendancePage() {
                 : `${todaySlot.start_time} · ${todaySlot.teacher}`}
           </div>
         </div>
-        {todaySlot && !todayCancel && <PunchButton punched={punchedToday} />}
+        {todaySlot && !todayCancel && (
+          <div className="flex flex-wrap items-center gap-3">
+            <Suspense fallback={null}>
+              <ClassActions />
+            </Suspense>
+            <PunchButton punched={punchedToday} />
+          </div>
+        )}
       </section>
 
       <div className="flex flex-col gap-3.5">

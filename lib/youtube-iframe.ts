@@ -6,6 +6,10 @@ export interface YTPlayer {
   loadVideoById: (opts: { videoId: string; startSeconds?: number }) => void;
   getCurrentTime: () => number;
   getDuration: () => number;
+  getPlayerState: () => number;
+  playVideo: () => void;
+  pauseVideo: () => void;
+  seekTo: (seconds: number, allowSeekAhead: boolean) => void;
   destroy: () => void;
 }
 

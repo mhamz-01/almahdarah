@@ -84,8 +84,12 @@ function SelectContent({
 function SelectItem({
   className,
   children,
+  hint,
   ...props
-}: React.ComponentProps<typeof SelectPrimitive.Item>) {
+}: React.ComponentProps<typeof SelectPrimitive.Item> & {
+  /** Extra detail at the end of the row; not part of the item's name. */
+  hint?: React.ReactNode;
+}) {
   return (
     <SelectPrimitive.Item
       data-slot="select-item"
@@ -96,6 +100,7 @@ function SelectItem({
       {...props}
     >
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
+      {hint}
       <SelectPrimitive.ItemIndicator className="absolute right-2.5 flex items-center justify-center">
         <svg width="14" height="14" viewBox="0 0 15 15" fill="none">
           <path

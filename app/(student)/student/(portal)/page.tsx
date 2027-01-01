@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { Suspense } from "react";
 import { isUmdahWeek } from "@/lib/celebration";
 import { getStudentSession } from "@/lib/get-student-session";
 import { createSupabaseAdminClient } from "@/lib/supabase-admin";
@@ -7,6 +8,7 @@ import { loadStudentStreakContext } from "@/lib/class-calendar";
 import { colorForSubject, dueMetaFor } from "@/lib/tasks";
 import { dailyReflections } from "@/lib/data/reflections";
 import { NextBadgeCard, StreakCard, StreakHelp, type TodayInfo } from "@/components/student/streak-panel";
+import { ClassActions } from "@/components/student/notes/class-actions";
 import { DailyReflection } from "@/components/student/daily-reflection";
 import { SteadyMessage } from "@/components/student/steady-message";
 import { UmdahCelebration } from "@/components/student/umdah-celebration";
@@ -269,7 +271,17 @@ export default async function StudentHomePage() {
         />
       )}
 
-      <StreakCard stats={stats} today={today} todayIso={todayIso} timeByDay={timeByDay} />
+      <StreakCard
+        stats={stats}
+        today={today}
+        todayIso={todayIso}
+        timeByDay={timeByDay}
+        classActions={
+          <Suspense fallback={null}>
+            <ClassActions onDark />
+          </Suspense>
+        }
+      />
 
       <section className="mt-3 grid items-stretch gap-3 sm:mt-4 sm:gap-4 lg:grid-cols-[1.5fr_1fr]">
         <ContinueLearning resume={resume} />

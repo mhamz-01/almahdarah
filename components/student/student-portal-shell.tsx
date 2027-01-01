@@ -4,8 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useTheme } from "next-themes";
-import { useHasMounted } from "@/lib/hooks/use-has-mounted";
+import { useThemeSwitch } from "@/lib/hooks/use-theme-switch";
 import { SIDEBAR_COOKIE } from "@/lib/student-sidebar";
 import type { EmailRemindersProps } from "@/components/student/email-reminders";
 import { SettingsModal, type SettingsSection, type StudentProfile } from "@/components/student/settings-modal";
@@ -18,6 +17,7 @@ import {
   LogOutIcon,
   MenuIcon,
   MoonIcon,
+  NotesIcon,
   PanelLeftIcon,
   SettingsIcon,
   SunIcon,
@@ -41,6 +41,7 @@ const NAV_ITEMS: { href: string; label: string; icon: (p: { className?: string }
   { href: "/student", label: "Home", icon: HomeIcon },
   { href: "/student/tasks", label: "Tasks", icon: TasksIcon },
   { href: "/student/courses", label: "Courses", icon: CoursesIcon },
+  { href: "/student/notes", label: "Notes", icon: NotesIcon },
   { href: "/student/attendance", label: "Attendance", icon: AttendanceIcon },
   { href: "/student/notifications", label: "Notifications", icon: BellIcon, withBadge: true },
 ];
@@ -62,13 +63,6 @@ function Tip({ show, children }: { show: boolean; children: ReactNode }) {
       {children}
     </span>
   );
-}
-
-function useThemeSwitch() {
-  const { resolvedTheme, setTheme } = useTheme();
-  const mounted = useHasMounted();
-  const isDark = mounted && resolvedTheme === "dark";
-  return { isDark, mounted, toggle: () => setTheme(isDark ? "light" : "dark") };
 }
 
 export function StudentPortalShell({ student, emailPrefs, umdahWeek, unreadCount, initialCollapsed, children }: StudentPortalShellProps) {

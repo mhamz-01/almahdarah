@@ -18,6 +18,8 @@ export interface AdminScheduleData {
   currentMonday: string;
   todayIso: string;
   lessonsByCourse: Record<number, { id: number; title: string; position: number }[]>;
+  /** Zoom link of each timetable row that has one. */
+  zoomLinks: Record<number, string>;
   error: string | null;
 }
 
@@ -31,7 +33,7 @@ export async function loadAdminSchedule(supabase: Admin, now: Date, weeksBack = 
   const mondays = Array.from({ length: weeks }, (_, i) => addDaysIso(fromMonday, 7 * i));
   const toIso = addDaysIso(fromMonday, 7 * weeks);
 
-  const [calendar, coursesRes, attendanceRes, studentsRes, lessonsRes] = await Promise.all([
+  const [calendar, coursesRes, attendanceRes, studentsRes, lessonsRes, zoomRes] = await Promise.all([
     loadClassCalendar(supabase, fromMonday),
     supabase.from("courses").select("id, title").order("sort_order", { ascending: true }),
     supabase.from("attendance").select("class_date").eq("status", "present").gte("class_date", fromMonday).lt("class_date", toIso).limit(5000),
@@ -42,6 +44,8 @@ export async function loadAdminSchedule(supabase: Admin, now: Date, weeksBack = 
       .order("created_at", { ascending: false })
       .order("position", { ascending: false })
       .limit(400),
+    // Missing table (migration 0033 not run) reads as "no links".
+    supabase.from("class_zoom_links").select("schedule_id, url"),
   ]);
 
   const courses = (coursesRes.data as Pick<CourseRow, "id" | "title">[] | null) ?? [];
@@ -84,6 +88,7 @@ export async function loadAdminSchedule(supabase: Admin, now: Date, weeksBack = 
     currentMonday,
     todayIso,
     lessonsByCourse,
+    zoomLinks: Object.fromEntries(((zoomRes.data as { schedule_id: number; url: string }[] | null) ?? []).map((l) => [l.schedule_id, l.url])),
     error: coursesRes.error?.message ?? null,
   };
 }

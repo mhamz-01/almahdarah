@@ -117,3 +117,180 @@ export const CloseIcon = (p: P) => (
     <path d="m6 6 12 12" />
   </Icon>
 );
+
+// ── Notes ────────────────────────────────────────────────────────────────────
+
+export const NotesIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M12 20h9" />
+    <path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.4 18.6 3 20l1.4-4.4z" />
+  </Icon>
+);
+
+export const VideoIcon = (p: P) => (
+  <Icon {...p}>
+    <rect x="2" y="6" width="13" height="12" rx="2.5" />
+    <path d="m15 10.5 6-3.5v10l-6-3.5" />
+  </Icon>
+);
+
+export const LiveClassIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+    <circle cx="9" cy="7" r="4" />
+    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+  </Icon>
+);
+
+export const LessonIcon = (p: P) => (
+  <Icon {...p}>
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="m10 9 5 3-5 3z" />
+  </Icon>
+);
+
+export const FreeNoteIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z" />
+    <path d="M14 2v6h6" />
+    <path d="M8 13h8" />
+    <path d="M8 17h5" />
+  </Icon>
+);
+
+export const PlusIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M12 5v14" />
+    <path d="M5 12h14" />
+  </Icon>
+);
+
+export const SearchIcon = (p: P) => (
+  <Icon {...p}>
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-3.5-3.5" />
+  </Icon>
+);
+
+export const MoreIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M5 12h.01" />
+    <path d="M12 12h.01" />
+    <path d="M19 12h.01" />
+  </Icon>
+);
+
+export const ClockIcon = (p: P) => (
+  <Icon {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3 2" />
+  </Icon>
+);
+
+export const ArrowUpIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M12 19V5" />
+    <path d="m6 11 6-6 6 6" />
+  </Icon>
+);
+
+export const ChevronLeftIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="m15 18-6-6 6-6" />
+  </Icon>
+);
+
+export const ChevronRightIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="m9 18 6-6-6-6" />
+  </Icon>
+);
+
+export const CheckIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="m5 12.5 4.5 4.5L19 7.5" />
+  </Icon>
+);
+
+export const UndoIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M9 14 4 9l5-5" />
+    <path d="M4 9h10a6 6 0 0 1 0 12h-3" />
+  </Icon>
+);
+
+export const RedoIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="m15 14 5-5-5-5" />
+    <path d="M20 9H10a6 6 0 0 0 0 12h3" />
+  </Icon>
+);
+
+export const HighlightIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="m9 11 8-8 4 4-8 8" />
+    <path d="M9 11 6 14v3h3l4-2z" />
+    <path d="M3 21h12" />
+  </Icon>
+);
+
+export const BulletListIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M9 6h12M9 12h12M9 18h12" />
+    <path d="M4 6h.01M4 12h.01M4 18h.01" />
+  </Icon>
+);
+
+export const NumberListIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M10 6h11M10 12h11M10 18h11" />
+    <path d="M4 4h1v5M4 9h2" />
+    <path d="M4 14.5c.3-.7 2-.7 2 .4 0 1-2 1.600-2 3.100h2" />
+  </Icon>
+);
+
+export const DividerIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M3 12h18" />
+    <path d="M7 6h10M7 18h10" opacity=".35" />
+  </Icon>
+);
+
+export const BackspaceIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.740a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z" />
+    <path d="m12 9 6 6" />
+    <path d="m18 9-6 6" />
+  </Icon>
+);
+
+export const EnterIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M20 4v7a4 4 0 0 1-4 4H4" />
+    <path d="m9 10-5 5 5 5" />
+  </Icon>
+);
+
+export const QuestionIcon = (p: P) => (
+  <Icon {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M9.300 9.200a2.800 2.800 0 0 1 5.400.9c0 1.900-2.700 2.200-2.700 3.900" />
+    <path d="M12 17h.01" />
+  </Icon>
+);
+
+export const SmallWindowIcon = (p: P) => (
+  <Icon {...p}>
+    <rect x="3" y="4" width="18" height="16" rx="2" />
+    <path d="M14 4v16" />
+  </Icon>
+);
+
+export const NewTabIcon = (p: P) => (
+  <Icon {...p}>
+    <path d="M14 4h6v6" />
+    <path d="M20 4 11 13" />
+    <path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" />
+  </Icon>
+);

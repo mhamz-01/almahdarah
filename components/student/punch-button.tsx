@@ -11,6 +11,12 @@ import { useRouter } from "next/navigation";
 export function PunchButton({ punched: initialPunched, onDark = false }: { punched: boolean; onDark?: boolean }) {
   const router = useRouter();
   const [punched, setPunched] = useState(initialPunched);
+  // Marked somewhere else meanwhile, such as by joining the class on Zoom.
+  const [known, setKnown] = useState(initialPunched);
+  if (known !== initialPunched) {
+    setKnown(initialPunched);
+    setPunched(initialPunched);
+  }
   const [error, setError] = useState<string | null>(null);
   const [, startTransition] = useTransition();
   const queue = useRef<Promise<void>>(Promise.resolve());

@@ -3,7 +3,9 @@
 import { useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { AddClassModal } from "@/components/admin/schedule/add-class-modal";
+import { ZoomLinkField } from "@/components/admin/schedule/zoom-link-field";
 import { WeekStrip, type LessonOption } from "@/components/admin/schedule/week-strip";
+import { saveZoomLink } from "@/lib/admin/zoom-link-client";
 import type { AdminClassDay } from "@/lib/admin/schedule-week";
 import type { ClassScheduleRow, CourseRow } from "@/lib/types";
 
@@ -18,6 +20,7 @@ interface ScheduleAdminPanelProps {
   currentMonday: string;
   todayIso: string;
   lessonsByCourse: Record<number, LessonOption[]>;
+  initialZoomLinks: Record<number, string>;
 }
 
 const inputClasses =
@@ -46,11 +49,14 @@ export function ScheduleAdminPanel({
   currentMonday,
   todayIso,
   lessonsByCourse,
+  initialZoomLinks,
 }: ScheduleAdminPanelProps) {
   const [schedule, setSchedule] = useState(initialSchedule);
   const [selectedId, setSelectedId] = useState<number | null>(initialSchedule[0]?.id ?? null);
   const selected = schedule.find((s) => s.id === selectedId) ?? schedule[0] ?? null;
   const [draft, setDraft] = useState<Draft | null>(selected ? draftFrom(selected) : null);
+  const [zoomLinks, setZoomLinks] = useState(initialZoomLinks);
+  const [zoomDraft, setZoomDraft] = useState(selected ? (initialZoomLinks[selected.id] ?? "") : "");
   const [saving, setSaving] = useState(false);
   const [justSaved, setJustSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -63,6 +69,7 @@ export function ScheduleAdminPanel({
   function selectSlot(slot: ClassScheduleRow) {
     setSelectedId(slot.id);
     setDraft(draftFrom(slot));
+    setZoomDraft(zoomLinks[slot.id] ?? "");
     setJustSaved(false);
     setError(null);
   }
@@ -86,6 +93,11 @@ export function ScheduleAdminPanel({
       if (!res.ok || !json.ok || !json.slot) throw new Error(json.error ?? "Request failed");
       const savedSlot = json.slot;
       setSchedule((prev) => prev.map((s) => (s.id === savedSlot.id ? savedSlot : s)));
+      if (zoomDraft.trim() !== (zoomLinks[selected.id] ?? "")) {
+        const url = await saveZoomLink(selected.id, zoomDraft);
+        setZoomLinks((prev) => ({ ...prev, [selected.id]: url }));
+        setZoomDraft(url);
+      }
       setJustSaved(true);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Couldn't save this change");
@@ -281,6 +293,16 @@ export function ScheduleAdminPanel({
             <span className="text-[12px] font-bold text-ink">Teacher</span>
             <input value={draft.teacher} onChange={(e) => updateDraft({ teacher: e.target.value })} type="text" className={inputClasses} />
           </label>
+
+          <ZoomLinkField
+            value={zoomDraft}
+            startTime={draft.start_time}
+            onChange={(url) => {
+              setZoomDraft(url);
+              setJustSaved(false);
+            }}
+            inputClassName={inputClasses}
+          />
 
           <label className="flex flex-col gap-1.5">
             <span className="text-[12px] font-bold text-ink">Recordings come from</span>

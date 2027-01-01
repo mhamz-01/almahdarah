@@ -19,6 +19,7 @@ export default async function AdminSchedulePage() {
       currentMonday={data.currentMonday}
       todayIso={data.todayIso}
       lessonsByCourse={data.lessonsByCourse}
+      initialZoomLinks={data.zoomLinks}
     />
   );
 }

@@ -153,7 +153,16 @@ function WeekPath({ cells, todayIso, timeByDay, catchUps }: { cells: AttendanceC
   );
 }
 
-export function StreakCard({ stats, today, todayIso, timeByDay }: { stats: StudentWithStats; today: TodayInfo; todayIso: string; timeByDay: Record<string, string> }) {
+interface StreakCardProps {
+  stats: StudentWithStats;
+  today: TodayInfo;
+  todayIso: string;
+  timeByDay: Record<string, string>;
+  /** Buttons for today's class, shown at the bottom of the card. */
+  classActions?: React.ReactNode;
+}
+
+export function StreakCard({ stats, today, todayIso, timeByDay, classActions }: StreakCardProps) {
   const week = stats.weeks[0];
   const openCatchUps = stats.catchUps.filter((c) => c.state !== "done");
   const firstOpen = openCatchUps[0];
@@ -243,6 +252,8 @@ export function StreakCard({ stats, today, todayIso, timeByDay }: { stats: Stude
         </div>
         <WeekPath cells={week.cells} todayIso={todayIso} timeByDay={timeByDay} catchUps={stats.catchUps} />
       </div>
+
+      {classActions}
     </section>
   );
 }

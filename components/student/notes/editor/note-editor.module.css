@@ -1,0 +1,91 @@
+/* What the student writes. Colours come from the portal's tokens, so dark mode and
+   the special weeks follow by themselves. */
+.content :global(.ProseMirror) {
+  min-height: 100%;
+  outline: none;
+  color: var(--text);
+  font-size: 16.5px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.content :global(.ProseMirror) > * + * { margin-top: 0.75em; }
+.content :global(.ProseMirror) > * + h2 { margin-top: 1.5em; }
+.content :global(.ProseMirror) > * + h3 { margin-top: 1.4em; }
+.content :global(.ProseMirror) > * + .arabic,
+.content :global(.ProseMirror) > * + [data-question-block] { margin-top: 1.1em; }
+.content h2 { font-size: 23px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); }
+.content h3 { font-size: 18.5px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+.content strong { font-weight: 600; color: var(--ink); }
+.content ul { list-style: disc; padding-inline-start: 1.5em; }
+.content ol { list-style: decimal; padding-inline-start: 1.6em; }
+.content li::marker { color: var(--muted); }
+.content li + li { margin-top: 0.3em; }
+.content blockquote { border-inline-start: 3px solid var(--border-strong); padding-inline-start: 14px; color: var(--muted); }
+.content hr { margin-block: 1.6em; border: 0; border-top: 1px solid var(--border-strong); }
+.content mark { border-radius: 3px; padding: 1px 3px; background: color-mix(in srgb, var(--gold) 38%, transparent); color: var(--ink); box-decoration-break: clone; }
+.content :global(.is-empty)[data-placeholder]::before,
+.content :global(.is-empty)[data-question-block] > [data-line]::before,
+.arabicText[data-placeholder]::before {
+  content: attr(data-placeholder);
+  float: inline-start;
+  height: 0;
+  color: color-mix(in srgb, var(--muted) 75%, transparent);
+  font-weight: 400;
+  pointer-events: none;
+}
+.content :global(.is-empty)[data-question-block]::before { content: none; }
+.content :global(.is-empty)[data-question-block] > [data-line]::before { content: "What do you want to ask?"; }
+/* Centred with the text it stands in for. */
+.arabicText[data-placeholder]::before { float: none; position: absolute; inset-inline: 0; }
+
+/* While writing in Arabic, an empty line already starts on the right. */
+.writingArabic p:global(.is-empty)[data-placeholder] { direction: rtl; }
+.writingArabic p:global(.is-empty)[data-placeholder]::before { content: "اكتب بالعربية"; }
+
+/* The text colour of each kind of text, for letters fading in (smooth-typing.ts) */
+.content { --typed: var(--text); }
+.content :is(h2, h3, strong, mark, [data-question-block]),
+.arabicText { --typed: var(--ink); }
+.content blockquote { --typed: var(--muted); }
+
+/* A line and the moment it was written */
+.content [data-stamped-note] { display: flex; align-items: flex-start; gap: 14px; }
+.content [data-stamped-note] > [data-line] { flex: 1; min-width: 0; }
+.content [data-chip] {
+  flex-shrink: 0;
+  margin-top: 1px;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 12.5px;
+  line-height: 20px;
+  white-space: nowrap;
+  user-select: none;
+}
+.content button[data-chip] { background: var(--primary-soft); color: var(--primary); cursor: pointer; }
+.content button[data-chip]:hover { background: var(--primary); color: #fff; }
+
+/* The Arabic box: a style the student chooses */
+.arabic { position: relative; border-radius: 12px; padding: 18px 18px 10px; background: var(--surface-2); text-align: center; }
+.arabicText { position: relative; color: var(--ink); font-family: var(--font-naskh), serif; font-size: 28px; line-height: 2; }
+.arabicSource {
+  display: block;
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 24px;
+  text-align: center;
+}
+.arabicSource::placeholder { color: var(--muted); opacity: 0; transition: opacity 0.15s; }
+.arabic:hover .arabicSource::placeholder,
+.arabicSource:focus::placeholder { opacity: 0.8; }
+@media (hover: none) { .arabicSource::placeholder { opacity: 0.8; } }
+
+/* A question to ask */
+.content [data-question-block] { border-radius: 12px; padding: 12px 16px; background: color-mix(in srgb, var(--gold) 20%, transparent); color: var(--ink); }
+.content [data-question-block] > [data-label] { display: block; margin-bottom: 2px; color: var(--gold-ink); font-size: 12.5px; font-weight: 600; user-select: none; }

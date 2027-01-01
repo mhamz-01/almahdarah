@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getStudentSession } from "@/lib/get-student-session";
+import { markPresent } from "@/lib/mark-present";
 import { createSupabaseAdminClient } from "@/lib/supabase-admin";
 import { slotOn } from "@/lib/students";
 import type { ClassScheduleRow, Weekday } from "@/lib/types";
@@ -59,14 +60,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "There was no class running that day" }, { status: 400 });
   }
 
-  const { error } = await supabase
-    .from("attendance")
-    .upsert(
-      { student_id: session.studentId, class_date: r.classDate, day: r.day, status: "present" },
-      { onConflict: "student_id,class_date" },
-    );
-
-  if (error) return NextResponse.json({ ok: false, error: error.message }, { status: 500 });
+  const error = await markPresent(supabase, session.studentId, r.classDate);
+  if (error) return NextResponse.json({ ok: false, error }, { status: 500 });
   return NextResponse.json({ ok: true });
 }
 
